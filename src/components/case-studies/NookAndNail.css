@@ -1,0 +1,2432 @@
+
+/* =========================================
+   NOOK & NAIL — CASE STUDY
+   ========================================= */
+
+.nn-case-study {
+  --nn-navy: #0b2b4c;
+  --nn-yellow: #ffc107;
+  --nn-paper: #f7f5ef;
+  --nn-charcoal: #333333;
+  --nn-border: #dcd9d0;
+  --nn-white: #ffffff;
+
+  width: 100%;
+  min-width: 0;
+  background: var(--nn-paper);
+  color: var(--nn-navy);
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.nn-case-study *,
+.nn-case-study *::before,
+.nn-case-study *::after {
+  box-sizing: border-box;
+}
+
+.nn-case-study h1,
+.nn-case-study h2,
+.nn-case-study h3,
+.nn-case-study h4,
+.nn-case-study p,
+.nn-case-study figure {
+  margin: 0;
+}
+
+.nn-case-study img {
+  display: block;
+  max-width: 100%;
+}
+
+.nn-case-study button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.nn-case-study button:focus-visible,
+.nn-case-study a:focus-visible,
+.nn-case-study summary:focus-visible {
+  outline: 3px solid #b68a00;
+  outline-offset: 4px;
+}
+
+.nn-case-study h1,
+.nn-case-study h2,
+.nn-case-study h3,
+.nn-case-study h4 {
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  overflow-wrap: break-word;
+}
+
+.nn-case-study p {
+  overflow-wrap: break-word;
+}
+
+.nn-logo {
+  width: 180px;
+  height: auto;
+  object-fit: contain;
+}
+
+.nn-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nn-eyebrow,
+.nn-section-number,
+.nn-execution-label {
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: flex-start;
+  gap: 15px;
+  padding: 14px 20px;
+  background: var(--nn-yellow);
+  color: var(--nn-navy);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.nn-cta svg {
+  flex-shrink: 0;
+}
+
+.nn-two-grid,
+.nn-three-grid {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+.nn-two-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.nn-three-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.nn-two-grid > *,
+.nn-three-grid > * {
+  min-width: 0;
+}
+
+.nn-execution-label {
+  padding: 12px 0;
+  color: #77766e;
+  font-size: 10px;
+}
+
+/* =========================================
+   MASTHEAD AND BRAND HEADER
+   ========================================= */
+
+.nn-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 5%;
+  border-bottom: 1px solid var(--nn-border);
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.nn-brand-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 5%;
+  background: var(--nn-white);
+}
+
+.nn-brand-header .nn-logo {
+  width: 240px;
+  max-height: 95px;
+}
+
+.nn-brand-header > span {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #777;
+  text-align: right;
+}
+
+/* =========================================
+   CAMPAIGN HERO
+   ========================================= */
+
+.nn-hero {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr;
+  align-items: center;
+  gap: 40px;
+  min-height: 540px;
+  padding: 75px 6%;
+  background: var(--nn-navy);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.nn-hero-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 25px;
+}
+
+.nn-hero .nn-eyebrow {
+  color: var(--nn-yellow);
+}
+
+.nn-hero h1 {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(44px, 6vw, 95px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+.nn-hero h1 span {
+  color: var(--nn-yellow);
+}
+
+.nn-hero .nn-paragraphs {
+  max-width: 580px;
+  color: #e0e7ed;
+  font-size: 16px;
+}
+
+.nn-hero .nn-paragraphs p:nth-child(2) {
+  font-weight: 800;
+  font-size: 22px;
+  color: white;
+}
+
+.nn-hero-decoration {
+  position: relative;
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nn-hero-calendar {
+  position: relative;
+  width: min(100%, 265px);
+  min-height: 280px;
+  background: var(--nn-paper);
+  color: var(--nn-navy);
+  border-radius: 8px;
+  box-shadow: 15px 20px 0 #061c32;
+  transform: rotate(-8deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.nn-calendar-top {
+  width: 100%;
+  padding: 15px;
+  background: var(--nn-yellow);
+  text-align: center;
+  font-family: monospace;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.nn-hero-calendar > strong {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 100px;
+  line-height: 1.3;
+}
+
+.nn-hero-calendar > span {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.nn-calendar-check {
+  color: var(--nn-navy);
+  margin: 12px;
+}
+
+.nn-hero-hammer {
+  position: absolute;
+  bottom: 0;
+  right: -15px;
+  color: var(--nn-yellow);
+  transform: rotate(15deg);
+  z-index: 3;
+}
+
+/* =========================================
+   PROJECT INFORMATION
+   ========================================= */
+
+.nn-project-info {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--nn-border);
+}
+
+.nn-project-info > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px 22px;
+  border-right: 1px solid var(--nn-border);
+}
+
+.nn-project-info > div:last-child {
+  border-right: 0;
+}
+
+.nn-project-info span,
+.nn-credits-grid span {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #777;
+}
+
+.nn-project-info strong {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* =========================================
+   SHARED SECTION STYLING
+   ========================================= */
+
+.nn-section,
+.nn-thinking,
+.nn-showcase,
+.nn-activation,
+.nn-rollout {
+  padding: 70px 5%;
+  border-bottom: 1px solid var(--nn-border);
+  scroll-margin-top: 20px;
+}
+
+.nn-section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.nn-section-number {
+  color: #897022;
+}
+
+.nn-section-heading h2 {
+  font-size: clamp(30px, 4vw, 56px);
+  max-width: 850px;
+}
+
+.nn-section-heading > p {
+  max-width: 720px;
+  color: #62676a;
+  font-size: 16px;
+}
+
+.nn-section:nth-of-type(even) {
+  background: #f0eee7;
+}
+
+/* =========================================
+   CAMPAIGN THINKING
+   ========================================= */
+
+.nn-thinking-intro {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 35px;
+  align-items: stretch;
+  margin-bottom: 35px;
+}
+
+.nn-thinking-intro .nn-paragraphs {
+  font-size: 17px;
+  justify-content: center;
+}
+
+.nn-brand-promise {
+  padding: 30px;
+  background: var(--nn-yellow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.nn-brand-promise > span {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.nn-brand-promise h3 {
+  font-size: clamp(24px, 3vw, 36px);
+}
+
+.nn-thinking-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--nn-border);
+  border-left: 1px solid var(--nn-border);
+}
+
+.nn-thinking-grid article {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 25px 20px;
+  border-bottom: 1px solid var(--nn-border);
+  border-right: 1px solid var(--nn-border);
+}
+
+.nn-thinking-grid article > span {
+  font-family: "Anton", Impact, sans-serif;
+  color: #b28a13;
+  font-size: 34px;
+}
+
+.nn-thinking-grid h3 {
+  font-size: 21px;
+}
+
+.nn-thinking-grid p {
+  color: #62676a;
+  font-size: 14px;
+}
+
+/* =========================================
+   ORIGINAL CAMPAIGN ARTWORK
+   ========================================= */
+
+.nn-asset {
+  width: 100%;
+}
+
+.nn-asset > a {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--nn-border);
+  background: white;
+}
+
+.nn-asset img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.nn-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  padding: 10px 15px;
+  background: var(--nn-navy);
+  color: white;
+  font-size: 12px;
+  box-shadow: 0 4px 15px #0003;
+}
+
+.nn-asset figcaption {
+  font-size: 12px;
+  color: #777;
+  padding: 12px 0;
+}
+
+.nn-brand-details {
+  margin-top: 25px;
+  border: 1px solid var(--nn-border);
+  background: white;
+}
+
+.nn-brand-details summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 24px;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+
+.nn-brand-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.nn-brand-details[open] summary {
+  border-bottom: 1px solid var(--nn-border);
+}
+
+.nn-brand-details .nn-asset {
+  padding: 20px;
+}
+
+/* =========================================
+   COPYWRITING NAVIGATION
+   ========================================= */
+
+.nn-copy-index {
+  background: var(--nn-navy);
+  color: white;
+  padding: 65px 5%;
+}
+
+.nn-copy-index > .nn-eyebrow {
+  color: var(--nn-yellow);
+}
+
+.nn-copy-index h2 {
+  font-size: clamp(32px, 4vw, 56px);
+  margin: 15px 0;
+}
+
+.nn-copy-index > p {
+  color: #c9d3dd;
+}
+
+.nn-copy-index nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 30px;
+  background: #ffffff30;
+  border: 1px solid #ffffff30;
+}
+
+.nn-copy-index nav button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  text-align: left;
+  border: 0;
+  background: var(--nn-navy);
+  color: white;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nn-copy-index nav button > span {
+  font-family: monospace;
+  color: var(--nn-yellow);
+  font-size: 11px;
+}
+
+.nn-copy-index nav button svg {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.nn-copy-index nav button:hover {
+  background: var(--nn-yellow);
+  color: var(--nn-navy);
+}
+
+.nn-copy-index nav button:hover > span {
+  color: var(--nn-navy);
+}
+
+/* =========================================
+   WEBSITE PREVIEW
+   ========================================= */
+
+.nn-browser {
+  background: white;
+  border: 1px solid #d2d4d6;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px #0b2b4c12;
+}
+
+.nn-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 18px;
+  background: #e6e7e9;
+  border-bottom: 1px solid #d0d0d0;
+}
+
+.nn-browser-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.nn-browser-dots i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ee655a;
+}
+
+.nn-browser-dots i:nth-child(2) {
+  background: #e8b745;
+}
+
+.nn-browser-dots i:nth-child(3) {
+  background: #5abf75;
+}
+
+.nn-browser-address {
+  flex: 1;
+  text-align: center;
+  background: white;
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-size: 11px;
+  color: #777;
+}
+
+.nn-web-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 4%;
+}
+
+.nn-web-nav .nn-logo {
+  width: 145px;
+}
+
+.nn-web-nav-links,
+.nn-web-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nn-web-nav-links {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nn-web-hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 45px 5%;
+  background: var(--nn-navy);
+  color: white;
+}
+
+.nn-web-hero > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nn-web-hero .nn-eyebrow {
+  color: var(--nn-yellow);
+}
+
+.nn-web-hero h3 {
+  font-size: clamp(30px, 4vw, 60px);
+}
+
+.nn-web-hero p {
+  color: #dce3ea;
+}
+
+.nn-web-hero-art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 250px;
+  background: var(--nn-yellow);
+  color: var(--nn-navy);
+}
+
+.nn-web-hero-art > span {
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.nn-web-hero-art > strong {
+  font-size: 20px;
+}
+
+.nn-web-support,
+.nn-web-categories,
+.nn-web-closing {
+  padding: 40px 5%;
+}
+
+.nn-web-support h3,
+.nn-web-categories h3,
+.nn-web-closing h3 {
+  font-size: clamp(25px, 3vw, 38px);
+  margin-bottom: 20px;
+}
+
+.nn-web-support {
+  max-width: 850px;
+}
+
+.nn-web-categories {
+  background: #f3f2ed;
+}
+
+.nn-web-category {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 25px;
+  background: white;
+  border: 1px solid var(--nn-border);
+  height: 100%;
+}
+
+.nn-web-category h4 {
+  font-size: 23px;
+}
+
+.nn-web-category svg {
+  color: #b58a00;
+}
+
+.nn-web-category p {
+  font-size: 14px;
+}
+
+.nn-web-closing {
+  background: var(--nn-yellow);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.nn-web-closing h3 {
+  margin-bottom: 0;
+}
+
+.nn-web-closing .nn-cta {
+  background: var(--nn-navy);
+  color: white;
+}
+
+.nn-browser > .nn-execution-label {
+  padding: 12px 20px;
+}
+
+/* =========================================
+   GOOGLE ADS — PHONE MOCKUPS
+   ========================================= */
+
+.nn-google-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nn-phone {
+  width: 100%;
+  max-width: 320px;
+  padding: 8px;
+  background: #171717;
+  border: 2px solid #5b5b5b;
+  border-radius: 36px;
+  box-shadow: 0 15px 25px #0002;
+}
+
+.nn-phone-screen {
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 28px;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: #202124;
+}
+
+.nn-phone-notch {
+  width: 85px;
+  height: 20px;
+  margin: 0 auto 12px;
+  background: #171717;
+  border-radius: 0 0 13px 13px;
+}
+
+.nn-google-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+}
+
+.nn-google-logo {
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.nn-google-logo span:nth-child(1),
+.nn-google-logo span:nth-child(4) {
+  color: #4285f4;
+}
+
+.nn-google-logo span:nth-child(2),
+.nn-google-logo span:nth-child(6) {
+  color: #ea4335;
+}
+
+.nn-google-logo span:nth-child(3) {
+  color: #fbbc05;
+}
+
+.nn-google-logo span:nth-child(5) {
+  color: #34a853;
+}
+
+.nn-google-avatar {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #176b8b;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+}
+
+.nn-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 12px;
+  padding: 10px 12px;
+  border: 1px solid #dadce0;
+  border-radius: 30px;
+  box-shadow: 0 2px 5px #0001;
+  font-size: 12px;
+}
+
+.nn-search-tabs {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 8px;
+  border-bottom: 1px solid #ddd;
+  font-size: 10px;
+  color: #666;
+}
+
+.nn-search-tabs strong {
+  color: #1a73e8;
+}
+
+.nn-search-result {
+  padding: 20px 15px;
+  border-bottom: 7px solid #f1f3f4;
+}
+
+.nn-sponsored {
+  font-size: 12px;
+}
+
+.nn-search-account {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 14px 0;
+}
+
+.nn-search-avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #edf1f5;
+  flex-shrink: 0;
+}
+
+.nn-search-account > div:nth-child(2) {
+  flex: 1;
+}
+
+.nn-search-account strong,
+.nn-search-account small {
+  display: block;
+  font-size: 11px;
+}
+
+.nn-search-account small {
+  color: #777;
+  font-size: 9px;
+}
+
+.nn-search-result h3 {
+  font-family: Arial, sans-serif;
+  color: #1a0dab;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.nn-search-result p {
+  color: #4d5156;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.nn-search-placeholders {
+  flex: 1;
+  padding: 10px 15px;
+}
+
+.nn-search-placeholders > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 17px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.nn-search-placeholders i {
+  display: block;
+  width: 90%;
+  height: 6px;
+  border-radius: 5px;
+  background: #e9ecef;
+}
+
+.nn-search-placeholders i:first-child {
+  width: 55%;
+  background: #d7e2f0;
+}
+
+.nn-search-placeholders i:last-child {
+  width: 70%;
+}
+
+.nn-phone-home {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+
+.nn-phone-home span {
+  width: 95px;
+  height: 4px;
+  background: #222;
+  border-radius: 10px;
+}
+
+/* =========================================
+   META AND ORGANIC SOCIAL CARDS
+   ========================================= */
+
+.nn-meta-card,
+.nn-organic-card {
+  background: white;
+  color: #202124;
+  border: 1px solid #d9dce0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px #00000008;
+  font-family: Arial, sans-serif;
+}
+
+.nn-social-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+}
+
+.nn-social-avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--nn-yellow);
+  color: var(--nn-navy);
+}
+
+.nn-social-header > div:nth-child(2) {
+  flex: 1;
+}
+
+.nn-social-header strong,
+.nn-social-header small {
+  display: block;
+}
+
+.nn-social-header strong {
+  font-size: 14px;
+}
+
+.nn-social-header small {
+  color: #777;
+  font-size: 11px;
+}
+
+.nn-meta-caption,
+.nn-organic-caption {
+  padding: 0 15px 20px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.nn-meta-caption .nn-paragraphs,
+.nn-organic-caption .nn-paragraphs {
+  gap: 10px;
+}
+
+.nn-meta-creative,
+.nn-organic-art {
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 25px;
+  position: relative;
+  overflow: hidden;
+  background: var(--nn-navy);
+  color: white;
+}
+
+.nn-meta-creative .nn-logo,
+.nn-organic-art .nn-logo {
+  width: 115px;
+  background: white;
+  padding: 4px 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.nn-meta-creative h3,
+.nn-organic-art h3 {
+  font-size: clamp(25px, 2.8vw, 40px);
+  position: relative;
+  z-index: 1;
+  color: inherit;
+}
+
+.nn-meta-creative > span,
+.nn-organic-art > span {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  position: relative;
+  z-index: 1;
+}
+
+.nn-creative-decoration {
+  position: absolute;
+  bottom: -10px;
+  right: -15px;
+  transform: rotate(-15deg);
+  color: var(--nn-yellow);
+  opacity: 0.2;
+}
+
+.nn-creative-02 {
+  background: var(--nn-yellow);
+  color: var(--nn-navy);
+}
+
+.nn-creative-02 .nn-creative-decoration {
+  color: var(--nn-navy);
+}
+
+.nn-creative-03 {
+  background: #e7e3d8;
+  color: var(--nn-navy);
+}
+
+.nn-creative-03 .nn-creative-decoration {
+  color: var(--nn-navy);
+}
+
+.nn-meta-cta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  background: #f1f2f4;
+}
+
+.nn-meta-cta > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.nn-meta-cta small,
+.nn-meta-cta strong {
+  display: block;
+}
+
+.nn-meta-cta small {
+  font-size: 9px;
+  color: #777;
+}
+
+.nn-meta-cta strong {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.nn-meta-cta > span {
+  max-width: 110px;
+  padding: 9px;
+  border-radius: 4px;
+  background: #dfe2e7;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.nn-meta-card > .nn-execution-label {
+  padding: 10px 15px;
+  font-size: 9px;
+}
+
+.nn-organic-art {
+  aspect-ratio: 1;
+  min-height: 0;
+  background: var(--nn-yellow);
+  color: var(--nn-navy);
+}
+
+.nn-social-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+}
+
+.nn-social-actions svg:last-child {
+  margin-left: auto;
+}
+
+.nn-organic-caption > strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* =========================================
+   SOCIAL CAROUSEL
+   ========================================= */
+
+.nn-carousel-art {
+  aspect-ratio: 1;
+  min-height: 270px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.nn-slide-navy {
+  background: var(--nn-navy);
+  color: var(--nn-yellow);
+}
+
+.nn-slide-yellow {
+  background: var(--nn-yellow);
+  color: var(--nn-navy);
+}
+
+.nn-slide-counter {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #0002;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.nn-slide-brand,
+.nn-slide-footer {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.nn-carousel-art h3 {
+  font-size: clamp(28px, 3vw, 43px);
+}
+
+.nn-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.nn-carousel-controls > button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ddd;
+  background: white;
+  color: var(--nn-navy);
+  border-radius: 50%;
+}
+
+.nn-carousel-controls > button:hover {
+  background: var(--nn-yellow);
+}
+
+.nn-carousel-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.nn-carousel-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #d5d5d5;
+}
+
+.nn-carousel-dots button.active {
+  background: var(--nn-navy);
+}
+
+/* =========================================
+   DISPLAY AND BANNER ADS
+   ========================================= */
+
+.nn-banner-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.nn-banner {
+  display: grid;
+  grid-template-columns: 1.6fr 0.6fr;
+  align-items: center;
+  gap: 25px;
+  padding: 35px 5%;
+  min-height: 240px;
+  background: var(--nn-navy);
+  color: white;
+  overflow: hidden;
+}
+
+.nn-banner > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.nn-banner .nn-logo {
+  width: 140px;
+  background: white;
+  padding: 5px 10px;
+}
+
+.nn-banner h3 {
+  font-size: clamp(26px, 4vw, 48px);
+}
+
+.nn-banner-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nn-yellow);
+}
+
+.nn-banner-art svg {
+  width: 100%;
+  max-width: 160px;
+  height: auto;
+  transform: rotate(-12deg);
+}
+
+.nn-banner-02 {
+  background: var(--nn-yellow);
+  color: var(--nn-navy);
+}
+
+.nn-banner-02 .nn-cta {
+  background: var(--nn-navy);
+  color: white;
+}
+
+.nn-banner-02 .nn-banner-art {
+  color: var(--nn-navy);
+}
+
+.nn-banner-03 {
+  background: #e0ddd2;
+  color: var(--nn-navy);
+}
+
+.nn-banner-03 .nn-banner-art {
+  color: var(--nn-navy);
+}
+
+/* =========================================
+   OUTDOOR BILLBOARDS
+   ========================================= */
+
+.nn-billboard-scene {
+  position: relative;
+  min-height: 340px;
+  background: linear-gradient(
+    #a7c9df,
+    #e3eef3 85%
+  );
+  padding: 65px 15px 0;
+  overflow: hidden;
+}
+
+.nn-billboard-cloud {
+  position: absolute;
+  background: #ffffffa0;
+  border-radius: 50%;
+  height: 20px;
+  width: 100px;
+}
+
+.nn-cloud-one {
+  top: 25px;
+  left: -15px;
+}
+
+.nn-cloud-two {
+  top: 45px;
+  right: -20px;
+}
+
+.nn-billboard {
+  position: relative;
+  z-index: 2;
+  background: var(--nn-navy);
+  color: white;
+  border: 6px solid #30383e;
+  box-shadow: 4px 8px 0 #0002;
+}
+
+.nn-billboard-content {
+  min-height: 175px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+}
+
+.nn-billboard h3 {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(23px, 2.5vw, 35px);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.nn-billboard p {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.nn-billboard .nn-logo {
+  width: 100px;
+  padding: 3px 6px;
+  background: white;
+}
+
+.nn-billboard-02 {
+  background: var(--nn-yellow);
+  color: var(--nn-navy);
+}
+
+.nn-billboard-03 {
+  background: #f5f2e8;
+  color: var(--nn-navy);
+}
+
+.nn-billboard-poles {
+  display: flex;
+  justify-content: space-around;
+  height: 95px;
+}
+
+.nn-billboard-poles span {
+  width: 13px;
+  background: linear-gradient(
+    90deg,
+    #555,
+    #999,
+    #444
+  );
+}
+
+.nn-billboard-ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 25px;
+  background: #829477;
+}
+
+/* =========================================
+   PRINT COLLATERAL
+   ========================================= */
+
+.nn-print-stage {
+  background: #dcd9d0;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 590px;
+}
+
+.nn-print-paper {
+  width: 100%;
+  max-width: 420px;
+  min-height: 510px;
+  padding: 30px;
+  background: white;
+  box-shadow: 8px 12px 25px #0002;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transform: rotate(-1.5deg);
+}
+
+.nn-print-02 .nn-print-paper {
+  transform: rotate(1.5deg);
+}
+
+.nn-print-paper .nn-logo {
+  width: 150px;
+}
+
+.nn-print-paper .nn-eyebrow {
+  color: #887023;
+  font-size: 9px;
+}
+
+.nn-print-paper h3 {
+  font-size: clamp(27px, 3vw, 43px);
+}
+
+.nn-print-rule {
+  height: 6px;
+  width: 65px;
+  background: var(--nn-yellow);
+}
+
+.nn-print-paper .nn-paragraphs {
+  font-size: 14px;
+}
+
+.nn-print-closing {
+  padding: 20px;
+  background: var(--nn-yellow);
+  font-weight: 700;
+}
+
+.nn-print-bottom {
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  margin-top: auto;
+}
+
+/* =========================================
+   EMAIL MARKETING
+   ========================================= */
+
+.nn-email {
+  background: white;
+  border: 1px solid #d7dce0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px #0001;
+}
+
+.nn-email-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  background: #e8edf3;
+  color: #4b5563;
+  font-size: 12px;
+}
+
+.nn-email-toolbar svg:last-child {
+  margin-left: auto;
+}
+
+.nn-email-inbox {
+  padding: 18px;
+  border-bottom: 1px solid #ddd;
+}
+
+.nn-email-sender {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.nn-email-sender strong,
+.nn-email-sender small {
+  display: block;
+}
+
+.nn-email-sender strong {
+  font-size: 13px;
+}
+
+.nn-email-sender small {
+  font-size: 10px;
+  color: #777;
+}
+
+.nn-email-inbox > small {
+  display: block;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.nn-email-inbox h3 {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.nn-email-inbox p {
+  font-size: 12px;
+  color: #777;
+}
+
+.nn-email-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nn-email-body .nn-logo {
+  width: 140px;
+  align-self: center;
+}
+
+.nn-email-hero {
+  padding: 30px 20px;
+  background: var(--nn-navy);
+  color: var(--nn-yellow);
+}
+
+.nn-email-hero h3 {
+  font-size: clamp(23px, 2.5vw, 32px);
+}
+
+.nn-email-body .nn-paragraphs {
+  font-size: 13px;
+}
+
+.nn-email-body .nn-cta {
+  width: 100%;
+  font-size: 10px;
+}
+
+.nn-email-footer {
+  padding: 15px;
+  text-align: center;
+  background: #efefef;
+  color: #777;
+  font-size: 10px;
+}
+
+/* =========================================
+   PRODUCT COPY
+   ========================================= */
+
+.nn-product-card {
+  background: white;
+  border: 1px solid var(--nn-border);
+  overflow: hidden;
+}
+
+.nn-product-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  min-height: 240px;
+  padding: 25px;
+  background: #e9e6dc;
+  color: var(--nn-navy);
+}
+
+.nn-product-visual > span {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.nn-product-visual > small {
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}
+
+.nn-product-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 25px;
+}
+
+.nn-product-content .nn-eyebrow {
+  color: #887023;
+  font-size: 10px;
+}
+
+.nn-product-content h3 {
+  font-size: 26px;
+}
+
+.nn-product-content p {
+  font-size: 14px;
+  color: #62676a;
+}
+
+/* =========================================
+   IN-STORE COMMUNICATION
+   ========================================= */
+
+.nn-store-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.5fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.nn-store-standee-wrapper {
+  background: #e1dfd7;
+  padding: 20px 25px 30px;
+}
+
+.nn-store-standee {
+  width: 100%;
+  max-width: 270px;
+  min-height: 410px;
+  margin: auto;
+  padding: 25px;
+  background: var(--nn-navy);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  text-align: center;
+  box-shadow: 6px 8px 15px #0002;
+}
+
+.nn-store-standee .nn-logo {
+  background: white;
+  padding: 5px 10px;
+}
+
+.nn-store-standee > svg {
+  color: var(--nn-yellow);
+}
+
+.nn-store-standee h3 {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(28px, 3vw, 43px);
+  color: var(--nn-yellow);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.nn-store-standee p {
+  font-size: 13px;
+}
+
+.nn-standee-base {
+  width: 90%;
+  max-width: 300px;
+  height: 13px;
+  margin: auto;
+  background: #303030;
+  border-radius: 3px;
+}
+
+.nn-store-signage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nn-aisle-sign {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 55px 20px 20px;
+  background: var(--nn-navy);
+  color: white;
+  border-left: 7px solid var(--nn-yellow);
+}
+
+.nn-aisle-sign > span {
+  color: var(--nn-yellow);
+  font-size: 11px;
+  font-family: monospace;
+  text-transform: uppercase;
+}
+
+.nn-aisle-sign h3 {
+  font-size: clamp(18px, 2vw, 26px);
+}
+
+.nn-aisle-sign svg {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%);
+}
+
+.nn-store-shelf,
+.nn-checkout {
+  grid-column: 1 / -1;
+}
+
+.nn-shelf-talker {
+  min-height: 155px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px;
+  background: var(--nn-yellow);
+  border-bottom: 8px solid var(--nn-navy);
+}
+
+.nn-shelf-talker .nn-logo {
+  width: 100px;
+}
+
+.nn-shelf-talker h3 {
+  font-size: 24px;
+}
+
+.nn-checkout-sign {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 30px;
+  background: white;
+  border: 2px solid var(--nn-navy);
+}
+
+.nn-checkout-sign > svg {
+  flex-shrink: 0;
+}
+
+.nn-checkout-sign h3 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+/* =========================================
+   CAMPAIGN ACTIVATION
+   ========================================= */
+
+.nn-activation {
+  background: #eae7de;
+}
+
+.nn-activation-card {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 25px;
+  background: white;
+  border-top: 5px solid var(--nn-yellow);
+}
+
+.nn-activation-card h3 {
+  font-size: 25px;
+}
+
+.nn-activation-card p {
+  font-size: 14px;
+}
+
+.nn-project-list {
+  background: var(--nn-yellow);
+  border-color: var(--nn-navy);
+}
+
+.nn-checklist-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #0b2b4c25;
+  font-size: 13px;
+}
+
+.nn-check-square {
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--nn-navy);
+  flex-shrink: 0;
+}
+
+/* =========================================
+   CAMPAIGN ROLLOUT
+   ========================================= */
+
+.nn-rollout-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 25px;
+  border: 1px solid var(--nn-border);
+  background: white;
+  height: 100%;
+}
+
+.nn-phase-number {
+  font-family: monospace;
+  color: #9a791c;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+}
+
+.nn-rollout-card h3 {
+  font-size: 27px;
+}
+
+.nn-rollout-card p {
+  color: #62676a;
+  font-size: 14px;
+}
+
+.nn-rollout-card > strong {
+  display: block;
+  padding: 15px;
+  background: var(--nn-navy);
+  color: var(--nn-yellow);
+  font-size: 12px;
+  margin-top: auto;
+}
+
+/* =========================================
+   CLOSING THOUGHT
+   ========================================= */
+
+.nn-closing {
+  padding: 80px 7%;
+  background: var(--nn-navy);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 30px;
+}
+
+.nn-closing .nn-eyebrow {
+  color: var(--nn-yellow);
+}
+
+.nn-closing .nn-paragraphs {
+  max-width: 760px;
+  font-size: 17px;
+  color: #dce3ea;
+  gap: 20px;
+}
+
+.nn-closing h2 {
+  max-width: 900px;
+  color: var(--nn-yellow);
+  font-family: "Anton", Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(35px, 5vw, 70px);
+  letter-spacing: 0;
+}
+
+.nn-closing .nn-logo {
+  width: 200px;
+  background: white;
+  padding: 8px 15px;
+}
+
+.nn-closing > strong {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+}
+
+/* =========================================
+   PROJECT CREDITS
+   ========================================= */
+
+.nn-credits {
+  padding: 50px 5%;
+  background: var(--nn-paper);
+}
+
+.nn-credits-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  gap: 30px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--nn-border);
+}
+
+.nn-credits-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nn-credits-grid h3 {
+  font-size: 23px;
+}
+
+.nn-credits-grid p {
+  font-size: 14px;
+}
+
+.nn-role-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 25px 0;
+}
+
+.nn-role-tags span {
+  border: 1px solid var(--nn-border);
+  padding: 7px 12px;
+  font-size: 11px;
+}
+
+.nn-disclosure {
+  padding: 25px;
+  background: #eae7de;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nn-disclosure > strong {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.nn-disclosure p {
+  color: #656565;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+   ========================================= */
+
+@media (max-width: 1050px) {
+  .nn-three-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nn-thinking-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .nn-hero {
+    min-height: 480px;
+    gap: 25px;
+    padding: 55px 5%;
+  }
+
+  .nn-hero-calendar {
+    max-width: 220px;
+    min-height: 240px;
+  }
+
+  .nn-hero-calendar > strong {
+    font-size: 85px;
+  }
+
+  .nn-hero-hammer {
+    width: 110px;
+    height: 110px;
+  }
+
+  .nn-project-info {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nn-project-info > div {
+    border-bottom: 1px solid var(--nn-border);
+  }
+
+  .nn-project-info > div:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .nn-web-categories .nn-three-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .nn-store-shelf .nn-three-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+   ========================================= */
+
+@media (max-width: 700px) {
+  .nn-case-study {
+    font-size: 14px;
+  }
+
+  .nn-masthead {
+    padding: 12px 20px;
+    font-size: 9px;
+  }
+
+  .nn-brand-header {
+    padding: 15px 20px;
+    gap: 15px;
+  }
+
+  .nn-brand-header .nn-logo {
+    width: 145px;
+    max-width: 48%;
+  }
+
+  .nn-brand-header > span {
+    font-size: 8px;
+    max-width: 140px;
+  }
+
+  .nn-hero {
+    grid-template-columns: 1fr;
+    padding: 40px 22px;
+    gap: 20px;
+    min-height: 0;
+  }
+
+  .nn-hero-copy {
+    gap: 20px;
+  }
+
+  .nn-hero h1 {
+    font-size: clamp(38px, 9vw, 65px);
+  }
+
+  .nn-hero .nn-paragraphs {
+    font-size: 14px;
+  }
+
+  .nn-hero .nn-paragraphs p:nth-child(2) {
+    font-size: 20px;
+  }
+
+  .nn-hero-decoration {
+    min-height: 250px;
+  }
+
+  .nn-hero-calendar {
+    width: 185px;
+    min-height: 220px;
+  }
+
+  .nn-hero-calendar > strong {
+    font-size: 75px;
+  }
+
+  .nn-hero-hammer {
+    right: 12%;
+    bottom: 0;
+    width: 100px;
+    height: 100px;
+  }
+
+  .nn-project-info > div {
+    padding: 20px 15px;
+  }
+
+  .nn-project-info strong {
+    font-size: 12px;
+  }
+
+  .nn-project-info span {
+    font-size: 9px;
+  }
+
+  .nn-section,
+  .nn-thinking,
+  .nn-showcase,
+  .nn-activation,
+  .nn-rollout {
+    padding: 40px 20px;
+  }
+
+  .nn-section-heading {
+    gap: 10px;
+    margin-bottom: 25px;
+  }
+
+  .nn-section-heading h2 {
+    font-size: 32px;
+  }
+
+  .nn-section-heading > p {
+    font-size: 14px;
+  }
+
+  .nn-two-grid,
+  .nn-three-grid,
+  .nn-thinking-intro,
+  .nn-store-layout,
+  .nn-credits-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .nn-thinking-intro .nn-paragraphs {
+    font-size: 15px;
+  }
+
+  .nn-thinking-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nn-thinking-grid article {
+    padding: 18px 14px;
+    gap: 10px;
+  }
+
+  .nn-thinking-grid article:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .nn-thinking-grid h3 {
+    font-size: 19px;
+  }
+
+  .nn-thinking-grid p {
+    font-size: 13px;
+  }
+
+  .nn-brand-promise {
+    padding: 25px;
+  }
+
+  .nn-expand {
+    font-size: 9px;
+    padding: 7px 10px;
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .nn-brand-details summary {
+    padding: 15px;
+    font-size: 13px;
+  }
+
+  .nn-brand-details .nn-asset {
+    padding: 10px;
+  }
+
+  .nn-copy-index {
+    padding: 40px 20px;
+  }
+
+  .nn-copy-index nav {
+    grid-template-columns: 1fr;
+  }
+
+  .nn-copy-index nav button {
+    padding: 15px;
+    font-size: 13px;
+  }
+
+  .nn-browser-bar {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .nn-browser-address {
+    font-size: 9px;
+  }
+
+  .nn-web-nav {
+    padding: 10px;
+  }
+
+  .nn-web-nav .nn-logo {
+    width: 115px;
+  }
+
+  .nn-web-nav-links {
+    display: none;
+  }
+
+  .nn-web-icons {
+    gap: 10px;
+  }
+
+  .nn-web-hero {
+    grid-template-columns: 1fr;
+    padding: 25px 20px;
+  }
+
+  .nn-web-hero-art {
+    min-height: 180px;
+  }
+
+  .nn-web-hero-art svg {
+    width: 90px;
+    height: 90px;
+  }
+
+  .nn-web-support,
+  .nn-web-categories,
+  .nn-web-closing {
+    padding: 25px 20px;
+  }
+
+  .nn-web-categories .nn-three-grid,
+  .nn-store-shelf .nn-three-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nn-google-wrapper {
+    width: 100%;
+  }
+
+  .nn-meta-wrapper,
+  .nn-organic-wrapper,
+  .nn-email-wrapper {
+    width: 100%;
+    max-width: 430px;
+    margin: auto;
+  }
+
+  .nn-meta-creative {
+    min-height: 280px;
+  }
+
+  .nn-meta-creative h3,
+  .nn-organic-art h3 {
+    font-size: 32px;
+  }
+
+  .nn-carousel-art h3 {
+    font-size: 34px;
+  }
+
+  .nn-banner {
+    grid-template-columns: 1fr;
+    padding: 25px;
+    min-height: 0;
+  }
+
+  .nn-banner-art {
+    justify-content: flex-end;
+  }
+
+  .nn-banner-art svg {
+    max-width: 70px;
+  }
+
+  .nn-billboard-scene {
+    min-height: 330px;
+  }
+
+  .nn-billboard h3 {
+    font-size: 30px;
+  }
+
+  .nn-print-stage {
+    padding: 20px;
+    min-height: 0;
+  }
+
+  .nn-print-paper {
+    padding: 22px;
+    min-height: 0;
+  }
+
+  .nn-print-paper h3 {
+    font-size: 30px;
+  }
+
+  .nn-print-paper .nn-paragraphs {
+    font-size: 13px;
+  }
+
+  .nn-print-closing {
+    padding: 15px;
+  }
+
+  .nn-email-hero h3 {
+    font-size: 28px;
+  }
+
+  .nn-store-shelf,
+  .nn-checkout {
+    grid-column: auto;
+  }
+
+  .nn-checkout-sign {
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .nn-checkout-sign h3 {
+    font-size: 24px;
+  }
+
+  .nn-activation-card {
+    min-height: 0;
+  }
+
+  .nn-closing {
+    padding: 50px 22px;
+    gap: 25px;
+  }
+
+  .nn-closing .nn-paragraphs {
+    font-size: 15px;
+  }
+
+  .nn-closing h2 {
+    font-size: 40px;
+  }
+
+  .nn-credits {
+    padding: 35px 20px;
+  }
+
+  .nn-disclosure {
+    padding: 20px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
+
+@media (max-width: 380px) {
+  .nn-section,
+  .nn-thinking,
+  .nn-showcase,
+  .nn-activation,
+  .nn-rollout {
+    padding: 35px 15px;
+  }
+
+  .nn-hero h1 {
+    font-size: 36px;
+  }
+
+  .nn-thinking-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nn-brand-header .nn-logo {
+    width: 125px;
+  }
+
+  .nn-phone {
+    padding: 6px;
+  }
+
+  .nn-print-stage {
+    padding: 12px;
+  }
+
+  .nn-print-paper {
+    padding: 18px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .nn-case-study *,
+  .nn-case-study *::before,
+  .nn-case-study *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

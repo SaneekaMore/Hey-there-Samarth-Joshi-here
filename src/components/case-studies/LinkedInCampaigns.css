@@ -1,0 +1,828 @@
+
+/* =========================================
+   PAID MEDIA / LINKEDIN & GOOGLE
+========================================= */
+
+.pc-campaign {
+  --pc-red: #b91c24;
+  --pc-ink: #171717;
+  --pc-paper: #f5f3ee;
+  --pc-line: #d3d0c9;
+
+  background: var(--pc-paper);
+  color: var(--pc-ink);
+  padding: clamp(20px, 4vw, 60px);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.pc-campaign * {
+  box-sizing: border-box;
+}
+
+/* CAMPAIGN HEADER */
+
+.pc-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--pc-ink);
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.pc-masthead svg {
+  color: var(--pc-red);
+}
+
+.pc-hero-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: end;
+  gap: 30px;
+  padding: 50px 0;
+}
+
+.pc-hero h1 {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(2.8rem, 6vw, 6.5rem);
+  line-height: 1.08;
+  font-weight: 400;
+  margin: 0;
+}
+
+.pc-hero h1 span {
+  color: var(--pc-red);
+}
+
+.pc-hero-copy p {
+  max-width: 300px;
+  font-size: 19px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.pc-handwritten {
+  font-family: "Caveat", cursive;
+  font-size: 26px;
+  color: var(--pc-red);
+}
+
+/* CAMPAIGN BRIEF */
+
+.pc-brief {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  border-top: 1px solid var(--pc-ink);
+  border-bottom: 1px solid var(--pc-ink);
+}
+
+.pc-brief > div {
+  padding: 22px 18px;
+  border-right: 1px solid var(--pc-line);
+}
+
+.pc-brief > div:first-child {
+  padding-left: 0;
+}
+
+.pc-brief > div:last-child {
+  border-right: 0;
+}
+
+.pc-brief span {
+  display: block;
+  font-family: monospace;
+  font-size: 10px;
+  color: #777;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.pc-brief h2 {
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 700;
+  margin: 0;
+}
+
+.pc-brief p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* PLATFORM SECTIONS */
+
+.pc-platform {
+  margin-top: 65px;
+}
+
+.pc-platform-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.pc-platform-heading > div:nth-child(2) {
+  flex: 1;
+}
+
+.pc-platform-heading > div:nth-child(2) > span {
+  font-family: monospace;
+  font-size: 10px;
+  color: #777;
+  letter-spacing: 1px;
+}
+
+.pc-platform-heading h2 {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(1.7rem, 3.5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 5px 0 0;
+}
+
+.pc-linkedin-logo {
+  width: 52px;
+  height: 52px;
+  background: #0a66c2;
+  color: white;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  font-family: Arial, sans-serif;
+  font-size: 39px;
+  font-weight: 700;
+  letter-spacing: -3px;
+  padding-right: 3px;
+  flex-shrink: 0;
+}
+
+.pc-ad-count {
+  font-family: monospace;
+  font-size: 11px;
+  border: 1px solid var(--pc-line);
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+.pc-platform-intro {
+  max-width: 680px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #666;
+  margin: 20px 0 30px;
+}
+
+/* LINKEDIN AD GRID */
+
+.pc-linkedin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.pc-ad-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pc-ad-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: monospace;
+  font-size: 10px;
+  color: #666;
+  padding-bottom: 12px;
+  letter-spacing: .5px;
+}
+
+.pc-linkedin-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background: #fff;
+  border: 1px solid #dedede;
+  border-radius: 9px;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 5px 20px #00000006;
+}
+
+.pc-li-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 14px 12px;
+}
+
+.pc-report-logo {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: #172f3b;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  font-weight: bold;
+  font-size: 23px;
+}
+
+.pc-li-account {
+  flex: 1;
+  min-width: 0;
+}
+
+.pc-li-account strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #191919;
+}
+
+.pc-li-account small {
+  display: block;
+  font-size: 11px;
+  color: #777;
+  margin-top: 4px;
+}
+
+.pc-li-header > svg {
+  flex-shrink: 0;
+  color: #666;
+}
+
+.pc-li-caption {
+  padding: 5px 15px 18px;
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-line;
+  color: #252525;
+  flex: 1;
+}
+
+/* LINKEDIN CREATIVE ARTWORK */
+
+.pc-li-creative {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1 / 1.05;
+  min-height: 250px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pc-creative-forest {
+  background: #142e38;
+  color: #c5e4b5;
+}
+
+.pc-creative-cream {
+  background: #e8e4d6;
+  color: #193d35;
+}
+
+.pc-creative-navy {
+  background: #182a43;
+  color: #c7d9ed;
+}
+
+.pc-creative-pattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.pc-creative-top,
+.pc-creative-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.pc-creative-main {
+  padding: 20px 0;
+}
+
+.pc-creative-stat {
+  display: block;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(3.5rem, 5vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -2px;
+  line-height: 1;
+  margin-bottom: 15px;
+}
+
+.pc-creative-main h3 {
+  font-family: Georgia, serif;
+  font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* LINKEDIN CTA */
+
+.pc-li-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: #eef3f8;
+  min-height: 145px;
+}
+
+.pc-li-cta strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #191919;
+}
+
+.pc-li-cta small {
+  display: block;
+  font-size: 11px;
+  color: #777;
+  margin-top: 5px;
+}
+
+.pc-li-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #0a66c2;
+  color: #0a66c2;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 7px 19px;
+  border-radius: 25px;
+  margin-top: auto;
+}
+
+.pc-preview-label {
+  padding: 12px;
+  text-align: center;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #777;
+  border-top: 1px solid #eee;
+}
+
+/* GOOGLE ADS SECTION */
+
+.pc-google-section {
+  border-top: 1px solid var(--pc-ink);
+  padding-top: 45px;
+}
+
+.pc-google-mark {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+}
+
+.pc-google-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pc-google-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+}
+
+.pc-google-wrapper {
+  min-width: 0;
+}
+
+/* PHONE MOCKUP */
+
+.pc-phone {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 7px;
+  border: 2px solid #454545;
+  border-radius: 37px;
+  background: #171717;
+  box-shadow: 0 15px 25px #00000015;
+}
+
+.pc-phone-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 550px;
+  background: white;
+  border-radius: 29px;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: #202124;
+}
+
+.pc-phone-notch {
+  width: 92px;
+  height: 20px;
+  background: #171717;
+  border-radius: 0 0 14px 14px;
+  margin: -1px auto 14px;
+}
+
+.pc-google-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 15px;
+  color: #777;
+}
+
+.pc-google-logo {
+  font-family: Arial, sans-serif;
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: -2px;
+}
+
+.pc-google-logo span:nth-child(1),
+.pc-google-logo span:nth-child(4) {
+  color: #4285f4;
+}
+
+.pc-google-logo span:nth-child(2),
+.pc-google-logo span:nth-child(6) {
+  color: #ea4335;
+}
+
+.pc-google-logo span:nth-child(3) {
+  color: #fbbc05;
+}
+
+.pc-google-logo span:nth-child(5) {
+  color: #34a853;
+}
+
+.pc-google-avatar {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: #0a66c2;
+  color: white;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+.pc-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e1e3e5;
+  box-shadow: 0 2px 5px #0000000a;
+  border-radius: 25px;
+  padding: 10px 12px;
+  margin: 0 12px;
+  font-size: 11px;
+  min-height: 40px;
+}
+
+.pc-search-box svg {
+  flex-shrink: 0;
+  color: #777;
+}
+
+.pc-search-box span {
+  overflow-wrap: anywhere;
+}
+
+.pc-search-tabs {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  padding: 18px 12px 10px;
+  font-size: 11px;
+  color: #777;
+  border-bottom: 1px solid #eee;
+}
+
+.pc-search-active {
+  color: #1a73e8;
+  font-weight: 600;
+}
+
+/* GOOGLE SPONSORED RESULT */
+
+.pc-search-result {
+  padding: 20px 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.pc-sponsored {
+  display: block;
+  font-size: 12px;
+  color: #202124;
+  margin-bottom: 15px;
+}
+
+.pc-result-account {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.pc-result-icon {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: #edf2fa;
+  display: grid;
+  place-items: center;
+  color: #4285f4;
+  flex-shrink: 0;
+}
+
+.pc-result-account > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.pc-result-account strong {
+  display: block;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.pc-result-account small {
+  display: block;
+  color: #777;
+  font-size: 10px;
+  margin-top: 3px;
+}
+
+.pc-result-account > svg {
+  flex-shrink: 0;
+}
+
+.pc-search-result h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: #1a0dab;
+  margin: 15px 0 10px;
+}
+
+.pc-search-result p {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #4d5156;
+  margin: 0;
+}
+
+/* ABSTRACT BACKGROUND SEARCH RESULTS */
+
+.pc-search-placeholder {
+  flex: 1;
+  padding: 15px;
+  opacity: .65;
+}
+
+.pc-placeholder-result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 0 20px;
+}
+
+.pc-placeholder-result span {
+  display: block;
+  height: 6px;
+  border-radius: 4px;
+  background: #e8eaed;
+}
+
+.pc-placeholder-result span:nth-child(1) {
+  width: 40%;
+}
+
+.pc-placeholder-result span:nth-child(2) {
+  width: 85%;
+  height: 9px;
+  background: #d6e2f5;
+}
+
+.pc-placeholder-result span:nth-child(3) {
+  width: 100%;
+}
+
+.pc-placeholder-result span:nth-child(4) {
+  width: 65%;
+}
+
+.pc-phone-footer {
+  display: flex;
+  justify-content: center;
+  padding: 8px;
+}
+
+.pc-phone-footer span {
+  width: 90px;
+  height: 4px;
+  background: #222;
+  border-radius: 4px;
+}
+
+/* KEYWORDS */
+
+.pc-keywords {
+  max-width: 320px;
+  margin: 25px auto 0;
+}
+
+.pc-keyword-label {
+  display: block;
+  font-family: monospace;
+  font-size: 10px;
+  color: #777;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.pc-keyword-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pc-keyword-list span {
+  padding: 8px 11px;
+  background: #e9e6df;
+  border: 1px solid #d9d5cc;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* DELIVERABLES */
+
+.pc-deliverables {
+  border-top: 1px solid var(--pc-ink);
+  margin-top: 65px;
+  padding-top: 35px;
+}
+
+.pc-deliverables > span {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #777;
+}
+
+.pc-deliverables h2 {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  margin: 12px 0 25px;
+}
+
+.pc-deliverable-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pc-deliverable-list span {
+  border: 1px solid var(--pc-line);
+  padding: 12px 16px;
+  font-size: 13px;
+}
+
+.pc-footer {
+  border-top: 1px solid var(--pc-line);
+  margin-top: 40px;
+  padding-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.pc-footer p {
+  max-width: 550px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #777;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .pc-linkedin-grid,
+  .pc-google-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pc-brief {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pc-brief > div {
+    padding: 20px 15px;
+  }
+
+  .pc-brief > div:nth-child(2) {
+    border-right: 0;
+  }
+
+  .pc-brief > div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--pc-line);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .pc-hero-grid {
+    grid-template-columns: 1fr;
+    padding: 35px 0;
+    gap: 20px;
+  }
+
+  .pc-linkedin-grid,
+  .pc-google-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .pc-ad-wrapper,
+  .pc-google-wrapper {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .pc-platform {
+    margin-top: 45px;
+  }
+
+  .pc-platform-heading {
+    gap: 12px;
+  }
+
+  .pc-linkedin-logo,
+  .pc-google-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .pc-linkedin-logo {
+    font-size: 30px;
+  }
+
+  .pc-ad-count {
+    font-size: 9px;
+    padding: 6px;
+  }
+
+  .pc-creative-stat {
+    font-size: 5rem;
+  }
+
+  .pc-creative-main h3 {
+    font-size: 1.5rem;
+  }
+
+  .pc-brief h2 {
+    font-size: 17px;
+  }
+
+  .pc-brief p {
+    font-size: 12px;
+  }
+
+  .pc-phone-screen {
+    min-height: 530px;
+  }
+
+  .pc-li-cta {
+    min-height: auto;
+  }
+}

@@ -870,3 +870,54 @@
     transform: none;
   }
 }
+
+/* PAID MEDIA CARD ANIMATION */
+
+.campaign-social-card,
+.campaign-search-card {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+}
+
+.campaign-burst {
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.project-row:hover .campaign-social-card,
+.project-row:focus-visible .campaign-social-card {
+  transform: translate(-16px, -4px) rotate(-7deg);
+}
+
+.project-row:hover .campaign-search-card,
+.project-row:focus-visible .campaign-search-card {
+  transform: translate(16px, -4px) rotate(7deg);
+}
+
+.project-row:hover .campaign-burst,
+.project-row:focus-visible .campaign-burst {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .campaign-social-card {
+    transform: translate(-12px, -3px) rotate(-5deg);
+  }
+
+  .campaign-search-card {
+    transform: translate(12px, -3px) rotate(5deg);
+  }
+
+  .campaign-burst {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campaign-social-card,
+  .campaign-search-card,
+  .campaign-burst {
+    transition: none;
+  }
+}

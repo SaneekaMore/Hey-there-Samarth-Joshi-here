@@ -4,9 +4,9 @@ export const projects = [
     id: "nook-and-nail",
     number: "01",
     brand: "Nook & Nail",
-    title: 'MAKE "SOMEDAY" YOUR SATURDAY.',
+    title: "THIS SATURDAY, NOT SOMEDAY.",
     category: "Campaigns",
-    type: "SPECULATIVE CAMPAIGN",
+    type: "INTEGRATED COPYWRITING CAMPAIGN",
     theme: "black",
     interaction: "checklist",
 
@@ -15,49 +15,30 @@ export const projects = [
     annotation: "Small fixes. Big satisfaction.",
 
     description:
-      "A speculative retail and consumer campaign built around all those little home improvement projects people keep meaning to finish.",
+      "An integrated speculative campaign for a home improvement retailer, bringing a single creative idea to life across website copy, paid advertising, social media, outdoor advertising, email marketing, product copy and in-store communication.",
 
     approach:
-      "Make practical products feel approachable through relatable situations, conversational copy and a little humour.",
+      "Turning the familiar habit of postponing home improvement projects into a relatable campaign that gives homeowners a reason to stop planning and start doing.",
 
     samples: [
       {
         format: "Campaign headline",
-        copy: 'Make "someday" your Saturday.',
-      },
-      {
-        format: "Hero headline",
-        copy: "That little home project isn't going to do itself.",
-      },
-      {
-        format: "Supporting copy",
-        copy: "The shelf you've been meaning to put up. The wall you've wanted to repaint. The little fixes that make a big difference. This weekend, let's get them done.",
-      },
-      {
-        format: "Billboard copy",
-        copy: "THAT SHELF WON'T HANG ITSELF. Good thing you've got this.",
-      },
-      {
-        format: "Product page copy",
-        copy: "BIG DIY ENERGY. SMALL LEARNING CURVE.",
-      },
-      {
-        format: "Email subject",
-        copy: "Your weekend called. It needs a drill.",
-      },
-      {
-        format: "CTA",
-        copy: "Make This Weekend Count.",
+        copy: "This Saturday, Not Someday.",
       },
     ],
 
     deliverables: [
-      "Campaign Concept",
-      "Advertising Copy",
-      "Social Media Copy",
-      "Product Copy",
-      "Email Copy",
-      "In-store Messaging",
+      "Campaign Strategy",
+      "Website Copywriting",
+      "Google Search Ads",
+      "Meta Advertising",
+      "Organic Social Media",
+      "Display Advertising",
+      "Outdoor Advertising",
+      "Print Advertising",
+      "Email Marketing",
+      "E-commerce Product Copy",
+      "In-store Communication",
     ],
 
     document: "/documents/writing-portfolio.pdf",
@@ -66,10 +47,10 @@ export const projects = [
   {
     id: "ambition-learning",
     number: "02",
-    brand: "Ambition Learning",
-    title: "CAN A LEMONADE STAND MAKE YOU A BUSINESS OWNER?",
+    brand: "Future Leaders Club",
+    title: "SMALL IDEAS. BIG LESSONS.",
     category: "Social Media",
-    type: "SOCIAL COPY / CREATIVE CONCEPT",
+    type: "SOCIAL COPY / EDUCATIONAL CONTENT",
     theme: "grey",
     interaction: "lemonade",
 
@@ -78,25 +59,34 @@ export const projects = [
     annotation: "Every business starts somewhere.",
 
     description:
-      "Social media content designed to make financial literacy, business and leadership interesting and accessible to young learners and their parents.",
+      "A collection of educational and promotional social media content for Future Leaders Club, making financial literacy, entrepreneurship and personal development accessible to young learners and families.",
 
     approach:
-      "Using a familiar everyday idea, a lemonade stand, to introduce children to business ownership, sales and money-making.",
+      "Using familiar everyday situations, relatable questions and simple storytelling to communicate complex concepts in an engaging and approachable way.",
 
     samples: [
       {
-        format: "Educational social media post",
-        copy: "Can a Lemonade Stand Make You a Business Owner?",
+        format: "Educational Carousel",
+        copy: "Can a lemonade stand make you a business owner?",
+      },
+      {
+        format: "Instagram Story",
+        copy: "You find ₹500 in your pocket. What do you do with it?",
+      },
+      {
+        format: "Promotional Campaign",
+        copy: "EVOLOVE — evolving with love, together.",
       },
     ],
 
     deliverables: [
-      "Content Ideation",
       "Social Media Copywriting",
-      "Educational Content",
-      "Creative Concepts",
-      "Content Calendars",
-      "Creative Direction",
+      "Educational Carousel Copy",
+      "Financial Literacy Content",
+      "Instagram Story Copy",
+      "Promotional Communication",
+      "Campaign Messaging",
+      "CTA Writing",
     ],
 
     document: "/documents/writing-portfolio.pdf",
@@ -133,57 +123,73 @@ export const projects = [
       "Creative Direction",
     ],
 
-    externalLink:
-      "https://www.instagram.com/clstudios_6900/",
-
+    externalLink: "https://www.instagram.com/clstudios_6900/",
     externalLabel: "EXPLORE THE WORK",
-
     document: "/documents/writing-portfolio.pdf",
   },
 
   {
     id: "telecom-editorial",
     number: "04",
-    brand: "Technology & Telecom",
-    title: "FROM INFRASTRUCTURE TO INTELLIGENCE.",
+    brand: "Editorial & SEO",
+    title: "BIG SUBJECTS. BETTER WORDS.",
     category: "Editorial",
-    type: "LONG-FORM / SEO WRITING",
+    type: "ARTICLES / SEO / THOUGHT LEADERSHIP",
     theme: "paper",
     interaction: "editor",
 
-    hoverLabel: "EDITOR'S NOTE",
+    hoverLabel: "THE EDITORIAL ARCHIVE",
     hoverText: "Clarity over complexity.",
-    annotation: "Big subjects. Better words.",
+    annotation: "Good writing makes sense of things.",
 
     description:
-      "An editorial article exploring how telecom firms can use data activation to drive competitive advantage.",
+      "A collection of research-driven articles, SEO content and business writing across technology, telecom and finance.",
 
     approach:
-      "Explaining data activation through practical examples, business implications and a structured strategy for telecom operators.",
+      "Turning complex subjects into clear, structured and engaging narratives without losing the depth of the original subject.",
 
-    samples: [
-      {
-        format: "Article title",
-        copy: "From Infrastructure to Intelligence: How Telecom Firms Can Use Data Activation to Drive Competitive Advantage",
-      },
-      {
-        format: "Meta description",
-        copy: "Telecom companies are sitting on vast data reserves, but how can they turn them into actionable insights? Discover how data activation transforms passive infrastructure into a strategic advantage.",
-      },
-      {
-        format: "Article excerpt",
-        copy: "At its core, data activation allows telecoms to evolve from infrastructure-driven utilities to intelligence-led enterprises.",
-      },
-    ],
+    samples: [],
 
     deliverables: [
+      "Long-form Articles",
+      "SEO Content Writing",
       "Research",
-      "SEO Writing",
-      "Technical Communication",
-      "Long-form Content",
+      "Technical Writing",
+      "PR Writing",
+      "Thought Leadership",
     ],
+  },
 
-    document: "/documents/writing-samples.docx",
+  {
+    id: "linkedin-campaigns",
+    number: "05",
+    brand: "LinkedIn Campaigns & Paid Search",
+    title: "WORDS THAT DRIVE ACTION.",
+    category: "Paid Media",
+    type: "LINKEDIN ADS / GOOGLE ADS",
+    theme: "black",
+    interaction: "campaign",
+
+    hoverLabel: "THE CAMPAIGN ROOM",
+    hoverText: "Every word has a job.",
+    annotation: "Different platforms. Same purpose.",
+
+    description:
+      "A B2B advertising campaign for the Private Equity Market Report 2025, featuring LinkedIn creative copy and keyword-led Google Search Ads.",
+
+    approach:
+      "Adapting the campaign message across paid social and paid search through targeted headlines, engaging captions and purposeful calls to action.",
+
+    samples: [],
+
+    deliverables: [
+      "Advertising Copy",
+      "LinkedIn Campaigns",
+      "Google Search Ads",
+      "Creative Headlines",
+      "CTA Writing",
+      "Keyword-led Messaging",
+    ],
   },
 ];
 
@@ -193,4 +199,5 @@ export const categories = [
   "Social Media",
   "Scripts & Strategy",
   "Editorial",
+  "Paid Media",
 ];

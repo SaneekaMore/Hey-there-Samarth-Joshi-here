@@ -1,706 +1,494 @@
 
 import { useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Camera as Instagram,
+  Heart,
+  MessageCircle,
+  Send,
+  Bookmark,
+  MoreHorizontal,
+} from "lucide-react";
 
-export default function AmbitionLearning({ project }) {
-  const [sold, setSold] = useState(0);
+import "./FutureLeadersClub.css";
 
-  const price = 10;
-  const cost = 4;
-  const revenue = sold * price;
-  const profit = sold * (price - cost);
+const BASE = "/images/projects/future-leaders-club";
 
-  const sellLemonade = () => {
-    setSold((previous) => previous + 1);
+const slides = [
+  {
+    image: "lemonade-01.webp",
+    label: "The opening hook",
+  },
+  {
+    image: "lemonade-02.webp",
+    label: "Understanding costs",
+  },
+  {
+    image: "lemonade-03.webp",
+    label: "Understanding sales",
+  },
+  {
+    image: "lemonade-04.webp",
+    label: "Calculating profit",
+  },
+  {
+    image: "lemonade-05.webp",
+    label: "Understanding risk",
+  },
+  {
+    image: "lemonade-06.webp",
+    label: "The takeaway",
+  },
+];
+
+export default function AmbitionLearning() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  const nextSlide = () => {
+    setActiveSlide((prev) => (prev + 1) % slides.length);
   };
 
-  const resetStand = () => {
-    setSold(0);
+  const previousSlide = () => {
+    setActiveSlide(
+      (prev) => (prev - 1 + slides.length) % slides.length
+    );
   };
 
   return (
-    <div className="case-study ambition-case">
+    <div className="flc-case">
 
-      {/* PROJECT INTRODUCTION */}
+      {/* HERO */}
 
-      <section className="ambition-hero">
+      <section className="flc-hero">
+        <div className="flc-hero-content">
+          <span className="flc-eyebrow">
+            SELECTED WORK / 02
+          </span>
 
-        <div className="ambition-hero-copy">
-
-          <div className="cs-eyebrow">
-            <span className="cs-red-dot" />
-            SOCIAL COPY / CREATIVE CONCEPT / 002
+          <div className="flc-brand-logo">
+            <img
+              src="/images/brands/future-leaders-club.png"
+              alt="Future Leaders Club"
+            />
           </div>
 
-          <h1 className="ambition-title">
-            SMALL
+          <span className="flc-eyebrow">
+            SOCIAL MEDIA & CONTENT COPYWRITING
+          </span>
+
+          <h1>
+            SMALL IDEAS.
             <br />
-            LEMONS.
-            <br />
-            <span>BIG IDEAS.</span>
+            <span>BIG LESSONS.</span>
           </h1>
 
-          <p className="ambition-hero-question">
-            {project.samples?.[0]?.copy || project.title}
+          <p>
+            Making financial literacy, entrepreneurship and
+            everyday decision-making approachable through
+            relatable stories and engaging social media content.
           </p>
 
-          <p className="cs-handwritten">
-            Every business starts somewhere.
-          </p>
-
+          <div className="flc-tags">
+            <span>Educational Content</span>
+            <span>Social Copywriting</span>
+            <span>Campaign Communication</span>
+          </div>
         </div>
 
-        {/* INTERACTIVE LEMONADE STAND */}
-
-        <div className="ambition-experiment">
-
-          <div className="ambition-experiment-header">
-            <span>THE LITTLE BUSINESS EXPERIMENT</span>
-            <span>FIG. 01</span>
-          </div>
-
-          <div className="ambition-stand-scene">
-
-            <svg
-              className="ambition-stand-svg"
-              viewBox="0 0 440 340"
-              role="img"
-              aria-label="Illustrated lemonade stand"
-            >
-
-              {/* Background grid */}
-
-              <defs>
-                <pattern
-                  id="lemonade-grid"
-                  width="22"
-                  height="22"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <path
-                    d="M22 0 H0 V22"
-                    fill="none"
-                    stroke="#151515"
-                    strokeWidth="0.5"
-                    opacity="0.12"
-                  />
-                </pattern>
-              </defs>
-
-              <rect
-                width="440"
-                height="340"
-                fill="#e4e2dc"
-              />
-
-              <rect
-                width="440"
-                height="340"
-                fill="url(#lemonade-grid)"
-              />
-
-              {/* Ground shadow */}
-
-              <ellipse
-                cx="220"
-                cy="303"
-                rx="175"
-                ry="14"
-                fill="#151515"
-                opacity="0.1"
-              />
-
-              {/* Stand supports */}
-
-              <g stroke="#151515" strokeWidth="3">
-
-                <rect
-                  x="82"
-                  y="91"
-                  width="14"
-                  height="165"
-                  fill="#a5a5a5"
-                />
-
-                <rect
-                  x="344"
-                  y="91"
-                  width="14"
-                  height="165"
-                  fill="#a5a5a5"
-                />
-
-                {/* Sign */}
-
-                <rect
-                  x="65"
-                  y="26"
-                  width="310"
-                  height="52"
-                  fill="#151515"
-                />
-
-                <text
-                  x="220"
-                  y="60"
-                  textAnchor="middle"
-                  fontSize="25"
-                  fontWeight="900"
-                  fontFamily="Arial, sans-serif"
-                  fill="#f5f3ee"
-                  stroke="none"
-                >
-                  LEMONADE.
-                </text>
-
-                {/* Awning */}
-
-                <path
-                  d="M65 79 H375 L402 128 H38 Z"
-                  fill="#f5f3ee"
-                />
-
-                {Array.from({ length: 5 }).map((_, index) => (
-                  <path
-                    key={index}
-                    d={`
-                      M${65 + index * 62} 79
-                      H${96 + index * 62}
-                      L${74 + index * 73} 128
-                      H${38 + index * 73}
-                      Z
-                    `}
-                    fill="#b91c24"
-                    stroke="none"
-                  />
-                ))}
-
-                <path
-                  d="M38 128 H402"
-                  fill="none"
-                  strokeWidth="4"
-                />
-
-                {/* Counter */}
-
-                <rect
-                  x="60"
-                  y="209"
-                  width="320"
-                  height="17"
-                  fill="#151515"
-                />
-
-                <rect
-                  x="75"
-                  y="226"
-                  width="290"
-                  height="76"
-                  fill="#c6c4bf"
-                />
-
-                <path
-                  d="M91 241 H349 M91 286 H349"
-                  fill="none"
-                  stroke="#888"
-                  strokeWidth="1"
-                />
-
-                {/* Price board */}
-
-                <rect
-                  x="143"
-                  y="239"
-                  width="154"
-                  height="49"
-                  fill="#f5f3ee"
-                />
-
-                <text
-                  x="220"
-                  y="260"
-                  textAnchor="middle"
-                  fontSize="10"
-                  fontFamily="monospace"
-                  fill="#151515"
-                  stroke="none"
-                >
-                  FRESH LEMONADE
-                </text>
-
-                <text
-                  x="220"
-                  y="280"
-                  textAnchor="middle"
-                  fontSize="19"
-                  fontWeight="bold"
-                  fill="#b91c24"
-                  stroke="none"
-                >
-                  Rs. 10 / GLASS
-                </text>
-
-              </g>
-
-              {/* Lemonade pitcher */}
-
-              <g
-                className="ambition-pitcher"
-                stroke="#151515"
-                strokeWidth="2.5"
-              >
-                <path
-                  d="M115 145 H171 L165 204 H121 Z"
-                  fill="#f5f3ee"
-                />
-
-                <path
-                  d="M120 169 H166 L163 200 H124 Z"
-                  fill="#b8b8b8"
-                  stroke="none"
-                />
-
-                <path
-                  d="M171 156 C201 149 199 194 168 189"
-                  fill="none"
-                />
-
-                <path
-                  d="M115 145 L105 137 H171"
-                  fill="none"
-                />
-
-                <path
-                  d="M139 143 L151 129"
-                  stroke="#b91c24"
-                  strokeWidth="4"
-                />
-
-              </g>
-
-              {/* Lemonade glasses */}
-
-              {[0, 1, 2].map((glass) => (
-                <g
-                  key={glass}
-                  className="ambition-glass"
-                  transform={`translate(${218 + glass * 38} 169)`}
-                >
-                  <path
-                    d="M0 0 H27 L23 38 H4 Z"
-                    fill="#f5f3ee"
-                    stroke="#151515"
-                    strokeWidth="2"
-                  />
-
-                  <path
-                    d="M4 15 H23 L21 34 H7 Z"
-                    fill="#aaa"
-                  />
-
-                  <path
-                    d="M14 15 L21 -9"
-                    stroke="#b91c24"
-                    strokeWidth="3"
-                  />
-                </g>
-              ))}
-
-              {/* Hand-drawn lemons */}
-
-              <g
-                className="ambition-lemons"
-                stroke="#151515"
-                strokeWidth="2"
-              >
-                <ellipse
-                  cx="193"
-                  cy="197"
-                  rx="13"
-                  ry="8"
-                  transform="rotate(-15 193 197)"
-                  fill="#dedbd3"
-                />
-
-                <ellipse
-                  cx="207"
-                  cy="201"
-                  rx="12"
-                  ry="8"
-                  transform="rotate(20 207 201)"
-                  fill="#dedbd3"
-                />
-
-                <path
-                  d="M194 189 Q203 178 209 186"
-                  fill="none"
-                />
-              </g>
-
-              {/* Decorative red annotations */}
-
-              <g
-                fill="none"
-                stroke="#b91c24"
-                strokeWidth="2"
-                strokeLinecap="round"
-              >
-                <path d="M27 166 Q43 149 61 157" />
-                <path d="M54 149 L61 157 L51 162" />
-                <path d="M389 172 L399 163" />
-                <path d="M395 181 L409 178" />
-                <path d="M384 164 L388 152" />
-              </g>
-
-            </svg>
-
-            {/* Animated sale notification */}
-
-            {sold > 0 && (
-              <div
-                key={sold}
-                className="ambition-sale-pop"
-                aria-hidden="true"
-              >
-                + Rs. {price}
-              </div>
-            )}
-
-          </div>
-
-          {/* LIVE BUSINESS METRICS */}
-
-          <div
-            className="ambition-metrics"
-            aria-live="polite"
-          >
-
-            <div className="ambition-metric">
-              <span>GLASSES SOLD</span>
-              <strong>
-                {String(sold).padStart(2, "0")}
-              </strong>
-            </div>
-
-            <div className="ambition-metric">
-              <span>REVENUE</span>
-              <strong>Rs. {revenue}</strong>
-            </div>
-
-            <div className="ambition-metric">
-              <span>PROFIT</span>
-              <strong>Rs. {profit}</strong>
-            </div>
-
-          </div>
-
-          <div className="ambition-controls">
-
-            <button
-              type="button"
-              className="ambition-sell-button"
-              onClick={sellLemonade}
-            >
-              SELL A GLASS
-              <span aria-hidden="true"> + </span>
-            </button>
-
-            <button
-              type="button"
-              className="ambition-reset-button"
-              onClick={resetStand}
-            >
-              START OVER
-            </button>
-
-          </div>
-
-          <p className="cs-handwritten ambition-feedback">
-            {sold === 0
-              ? "Go on. Make your first sale."
-              : sold < 5
-              ? "Look at you. Running a business."
-              : sold < 10
-              ? "Someone's getting the hang of this."
-              : "From lemonade to little entrepreneur!"}
-          </p>
-
-          <p className="ambition-demo-note">
-            Interactive illustration. Assumed selling price:
-            Rs. 10 per glass. Assumed cost: Rs. 4 per glass.
-          </p>
-
+        <div className="flc-hero-art">
+          <img
+            src={`${BASE}/lemonade-01.webp`}
+            alt="Future Leaders Club lemonade stand campaign"
+          />
+          <span className="flc-art-note">
+            Learning starts with curiosity.
+          </span>
+        </div>
+      </section>
+
+      {/* PROJECT OVERVIEW */}
+
+      <section className="flc-overview">
+        <div>
+          <span>BRAND</span>
+          <strong>Future Leaders Club</strong>
         </div>
 
+        <div>
+          <span>INDUSTRY</span>
+          <strong>Education & Learning</strong>
+        </div>
+
+        <div>
+          <span>AUDIENCE</span>
+          <strong>Young Learners & Families</strong>
+        </div>
+
+        <div>
+          <span>FORMAT</span>
+          <strong>Social Media Content</strong>
+        </div>
       </section>
 
-      {/* PROJECT CONTEXT */}
+      {/* CREATIVE APPROACH */}
 
-      <section className="cs-context-grid">
-
-        <article className="cs-context-block">
-
-          <span className="cs-section-number">
-            01 / THE BRIEF
-          </span>
-
-          <h2>Learning beyond textbooks.</h2>
-
-          <p>{project.description}</p>
-
-        </article>
-
-        <article className="cs-context-block">
-
-          <span className="cs-section-number">
-            02 / THE APPROACH
-          </span>
-
-          <h2>Start with something familiar.</h2>
-
-          <p>{project.approach}</p>
-
-        </article>
-
-      </section>
-
-      {/* SOCIAL MEDIA CONCEPT */}
-
-      <section className="cs-execution ambition-execution">
-
-        <div className="cs-section-heading">
-
-          <span className="cs-section-number">
-            03 / THE CONCEPT
+      <section className="flc-section flc-strategy">
+        <div>
+          <span className="flc-eyebrow">
+            THE CREATIVE APPROACH
           </span>
 
           <h2>
-            LITTLE QUESTIONS.
+            Make learning feel
             <br />
-            <span>BIGGER THINKING.</span>
+            less like learning.
           </h2>
-
-          <p className="cs-handwritten">
-            An everyday idea, seen differently.
-          </p>
-
         </div>
 
-        <div className="ambition-social-grid">
+        <div className="flc-strategy-copy">
+          <p>
+            Business and finance can sound complicated,
+            especially to younger audiences. But the
+            fundamentals are already present in everyday life.
+          </p>
 
-          {/* SOCIAL POST MOCKUP */}
+          <p>
+            A lemonade stand becomes a lesson in
+            entrepreneurship. Finding ₹500 becomes a
+            conversation about money. A masterclass becomes
+            an invitation for families to learn together.
+          </p>
 
-          <article className="ambition-social-mockup">
+          <p>
+            The common thread is simple communication,
+            familiar situations and questions that encourage
+            people to think.
+          </p>
+        </div>
+      </section>
 
-            <div className="ambition-social-header">
+      {/* LEMONADE CAROUSEL */}
 
-              <div className="ambition-social-avatar">
-                AL.
-              </div>
+      <section className="flc-section flc-carousel-section">
+
+        <div className="flc-section-heading">
+          <span className="flc-eyebrow">
+            01 / EDUCATIONAL CAROUSEL
+          </span>
+
+          <h2>
+            Can a lemonade stand make you a business owner?
+          </h2>
+
+          <p>
+            A six-slide educational carousel introducing
+            investment, sales, profit and business risk
+            through a familiar everyday example.
+          </p>
+        </div>
+
+        <div className="flc-carousel-layout">
+
+          {/* INSTAGRAM POST */}
+
+          <div className="flc-instagram-post">
+
+            <div className="flc-instagram-header">
+              <img
+                src="/images/brands/future-leaders-club.png"
+                alt=""
+              />
 
               <div>
-                <strong>Ambition Learning</strong>
-                <span>Educational content concept</span>
+                <strong>Future Leaders Club</strong>
+                <small>Educational carousel</small>
               </div>
 
-              <span className="ambition-social-menu">
-                ...
-              </span>
-
+              <MoreHorizontal size={23} />
             </div>
 
-            <div className="ambition-social-art">
+            <div className="flc-slide-viewer">
 
-              <span className="ambition-social-label">
-                BUSINESS / 101
+              <img
+                src={`${BASE}/${slides[activeSlide].image}`}
+                alt={slides[activeSlide].label}
+              />
+
+              <span className="flc-slide-counter">
+                {activeSlide + 1}/{slides.length}
               </span>
 
-              <svg
-                viewBox="0 0 240 150"
-                className="ambition-social-lemon"
-                aria-hidden="true"
+              <button
+                type="button"
+                className="flc-slide-arrow flc-slide-prev"
+                onClick={previousSlide}
+                aria-label="Previous slide"
               >
+                <ArrowLeft size={20} />
+              </button>
 
-                <path
-                  d="M42 82
-                     Q30 70 49 60
-                     C70 20 162 17 189 62
-                     Q213 73 192 86
-                     C165 130 74 132 42 82Z"
-                  fill="#dedbd3"
-                  stroke="#151515"
-                  strokeWidth="4"
-                />
+              <button
+                type="button"
+                className="flc-slide-arrow flc-slide-next"
+                onClick={nextSlide}
+                aria-label="Next slide"
+              >
+                <ArrowRight size={20} />
+              </button>
 
-                <path
-                  d="M133 31 Q154 0 192 17 Q169 45 133 31Z"
-                  fill="#151515"
-                />
+            </div>
 
-                <path
-                  d="M61 76 Q80 47 115 45"
-                  fill="none"
-                  stroke="#aaa"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
+            <div className="flc-instagram-actions">
 
-                <path
-                  d="M22 45 L8 34 M25 25 L22 8
-                     M211 42 L229 28 M215 61 L235 57"
-                  stroke="#b91c24"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-
-              </svg>
-
-              <h3>
-                {project.samples?.[0]?.copy || project.title}
-              </h3>
-
-              <div className="ambition-social-brand">
-                AMBITION LEARNING.
+              <div className="flc-social-icons" aria-hidden="true">
+                <Heart size={23} />
+                <MessageCircle size={23} />
+                <Send size={23} />
               </div>
 
-            </div>
+              <div className="flc-dots">
+                {slides.map((slide, index) => (
+                  <button
+                    type="button"
+                    key={slide.image}
+                    className={
+                      index === activeSlide ? "active" : ""
+                    }
+                    onClick={() => setActiveSlide(index)}
+                    aria-label={`View slide ${index + 1}`}
+                    aria-pressed={index === activeSlide}
+                  />
+                ))}
+              </div>
 
-            <div className="ambition-social-footer">
-
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M12 21
-                     C9 18 2 13 2 7
-                     C2 1 10 0 12 6
-                     C14 0 22 1 22 7
-                     C22 13 15 18 12 21Z"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                />
-              </svg>
-
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M3 3 H21 V17 H10 L4 22 V17 H3 Z"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                />
-              </svg>
-
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M2 3 L22 11 L13 14 L9 22 Z
-                     M13 14 L22 11"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                />
-              </svg>
+              <Bookmark size={23} aria-hidden="true" />
 
             </div>
 
-          </article>
+            <div className="flc-instagram-caption">
+              <strong>Future Leaders Club</strong>
+              <p>
+                Can a lemonade stand make you a business owner? 🍋
+              </p>
 
-          {/* CREATIVE THINKING BOARD */}
+              <small>Portfolio preview · Original creative</small>
+            </div>
 
-          <div className="ambition-thinking-board">
+          </div>
 
-            <span className="cs-section-number">
-              CONCEPT BREAKDOWN
+          {/* CAROUSEL DETAILS */}
+
+          <div className="flc-carousel-details">
+
+            <span className="flc-eyebrow">
+              THE STORY, SLIDE BY SLIDE
             </span>
 
-            <h3>
-              ONE STAND.
-              <br />
-              FOUR LESSONS.
+            <h3 aria-live="polite">
+              {String(activeSlide + 1).padStart(2, "0")} /
+              {" "}{slides[activeSlide].label}
             </h3>
 
-            {[
-              {
-                number: "01",
-                title: "Product",
-                text: "What are you selling?",
-              },
-              {
-                number: "02",
-                title: "Pricing",
-                text: "What should it cost?",
-              },
-              {
-                number: "03",
-                title: "Customers",
-                text: "Who would buy it?",
-              },
-              {
-                number: "04",
-                title: "Profit",
-                text: "What is left after expenses?",
-              },
-            ].map((lesson) => (
-              <div
-                className="ambition-lesson"
-                key={lesson.number}
-              >
+            <div className="flc-thumbnails">
+              {slides.map((slide, index) => (
+                <button
+                  type="button"
+                  key={slide.image}
+                  className={`flc-thumbnail ${
+                    index === activeSlide ? "active" : ""
+                  }`}
+                  onClick={() => setActiveSlide(index)}
+                  aria-label={slide.label}
+                  aria-pressed={index === activeSlide}
+                >
+                  <img
+                    src={`${BASE}/${slide.image}`}
+                    alt={slide.label}
+                    loading="lazy"
+                  />
+                  <span>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </button>
+              ))}
+            </div>
 
-                <span>{lesson.number}</span>
+            <a
+              className="flc-view-original"
+              href={`${BASE}/${slides[activeSlide].image}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              VIEW ORIGINAL CREATIVE
+              <ArrowUpRight size={17} />
+            </a>
 
-                <div>
-                  <strong>{lesson.title}</strong>
-                  <p>{lesson.text}</p>
-                </div>
-
-              </div>
-            ))}
-
-            <p className="cs-handwritten">
-              Business doesn't have to sound like business.
+            <p className="flc-handwritten">
+              One simple story. Six little lessons.
             </p>
 
           </div>
+        </div>
+      </section>
 
+      {/* FINANCIAL LITERACY STORY */}
+
+      <section className="flc-section flc-story-section">
+
+        <div className="flc-story-content">
+          <span className="flc-eyebrow">
+            02 / INSTAGRAM STORY
+          </span>
+
+          <h2>
+            YOU FIND ₹500
+            <br />
+            IN YOUR POCKET.
+          </h2>
+
+          <h3>What do you do with it?</h3>
+
+          <p>
+            A question-led financial literacy creative
+            that turns an everyday situation into an
+            opportunity to think about money and
+            personal financial decisions.
+          </p>
+
+          <div className="flc-copy-note">
+            <span>THE COPY APPROACH</span>
+            <p>
+              Start with a relatable situation rather than
+              a financial definition. Let the question
+              encourage the audience to think.
+            </p>
+          </div>
+
+          <a
+            className="flc-view-original"
+            href={`${BASE}/financial-literacy-story.webp`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            VIEW ORIGINAL STORY
+            <ArrowUpRight size={17} />
+          </a>
+        </div>
+
+        <div className="flc-phone">
+
+          <div className="flc-phone-screen">
+
+            <img
+              src={`${BASE}/financial-literacy-story.webp`}
+              alt="You find ₹500 in your pocket. What do you do with it?"
+              loading="lazy"
+            />
+
+            <div className="flc-story-progress" />
+
+            <div className="flc-story-header">
+              <Instagram size={16} />
+              <span>Future Leaders Club</span>
+            </div>
+
+          </div>
         </div>
 
       </section>
 
-      {/* ORIGINAL WRITING */}
+      {/* EVOLOVE */}
 
-      <section className="cs-copy-archive">
+      <section className="flc-section flc-evolove">
 
-        <div className="cs-section-heading">
+        <div className="flc-section-heading">
 
-          <span className="cs-section-number">
-            04 / THE WORDS
+          <span className="flc-eyebrow">
+            03 / PROMOTIONAL COMMUNICATION
           </span>
 
-          <h2>
-            THE QUESTION
-            <br />
-            <span>THAT STARTED IT.</span>
-          </h2>
+          <h2>EVOLOVE.</h2>
+
+          <p className="flc-evolove-tagline">
+            evolving with love, together.
+          </p>
+
+          <p>
+            Promotional communication for a monthly
+            masterclass covering finance, relationships
+            and mental health, alongside a community
+            invitation for families who attended
+            Future Leaders Launchpad.
+          </p>
 
         </div>
 
-        <div className="cs-copy-list">
+        <div className="flc-evolove-grid">
 
-          {project.samples?.map((sample, index) => (
-            <article
-              key={`${sample.format}-${index}`}
-              className="cs-copy-item"
+          <figure>
+            <a
+              href={`${BASE}/evolove-masterclass.webp`}
+              target="_blank"
+              rel="noreferrer"
             >
+              <img
+                src={`${BASE}/evolove-masterclass.webp`}
+                alt="EVOLOVE monthly masterclass promotional creative"
+                loading="lazy"
+              />
+            </a>
 
-              <span className="cs-copy-index">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+            <figcaption>
+              <span>01 / MASTERCLASS PROMOTION</span>
+              <ArrowUpRight size={18} />
+            </figcaption>
+          </figure>
 
-              <span className="cs-copy-format">
-                {sample.format}
-              </span>
+          <figure>
+            <a
+              href={`${BASE}/evolove-community.webp`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img
+                src={`${BASE}/evolove-community.webp`}
+                alt="EVOLOVE WhatsApp community invitation"
+                loading="lazy"
+              />
+            </a>
 
-              <p>{sample.copy}</p>
+            <figcaption>
+              <span>02 / COMMUNITY INVITATION</span>
+              <ArrowUpRight size={18} />
+            </figcaption>
+          </figure>
 
-            </article>
-          ))}
+        </div>
+
+        <div className="flc-evolove-notes">
+
+          <div>
+            <span>THE MESSAGE</span>
+            <p>
+              Learning and personal growth as a shared
+              experience for the entire family.
+            </p>
+          </div>
+
+          <div>
+            <span>THE OFFER</span>
+            <p>
+              A monthly masterclass on relationships,
+              finance and mental health.
+            </p>
+          </div>
+
+          <div>
+            <span>THE CALL TO ACTION</span>
+            <p>JOIN WhatsApp Community to access.</p>
+          </div>
 
         </div>
 
@@ -708,49 +496,39 @@ export default function AmbitionLearning({ project }) {
 
       {/* DELIVERABLES */}
 
-      <section className="cs-deliverables">
+      <section className="flc-section flc-deliverables">
 
-        <span className="cs-section-number">
-          05 / WHAT WENT INTO IT
+        <span className="flc-eyebrow">
+          SCOPE OF WORK
         </span>
 
-        <div className="cs-deliverable-tags">
+        <h2>Different formats. One clear message.</h2>
 
-          {project.deliverables?.map((item) => (
-            <span key={item}>{item}</span>
+        <div className="flc-deliverable-list">
+          {[
+            "Social Media Copywriting",
+            "Educational Carousel Copy",
+            "Financial Literacy Content",
+            "Instagram Story Copy",
+            "Promotional Communication",
+            "Campaign Messaging",
+            "CTA Writing",
+          ].map((item, index) => (
+            <div key={item}>
+              <span>
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <strong>{item}</strong>
+              <ArrowUpRight size={18} />
+            </div>
           ))}
-
         </div>
 
+        <p className="flc-handwritten">
+          Good communication makes complicated things simple.
+        </p>
+
       </section>
-
-      {/* ORIGINAL DOCUMENT */}
-
-      {project.document && (
-        <section className="cs-document-section">
-
-          <div>
-
-            <span className="cs-section-number">
-              THE ORIGINAL DOCUMENT
-            </span>
-
-            <h3>Good ideas start on paper.</h3>
-
-          </div>
-
-          <a
-            href={project.document}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cs-document-button"
-          >
-            VIEW WRITING PORTFOLIO
-            <span aria-hidden="true">↗</span>
-          </a>
-
-        </section>
-      )}
 
     </div>
   );

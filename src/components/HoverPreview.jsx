@@ -3,9 +3,19 @@ export default function HoverPreview({ project }) {
   const brand = (project.brand || "").toLowerCase();
 
   const isChecklist = brand.includes("nook");
-  const isLemon = brand.includes("ambition");
+
+  const isLemon =
+    brand.includes("ambition") ||
+    brand.includes("future leaders");
+
   const isFilm = brand.includes("cl studios");
-  const isEditor = brand.includes("technology");
+
+  const isEditor =
+    brand.includes("technology") ||
+    brand.includes("editorial");
+
+  const isCampaign =
+    project.id === "linkedin-campaigns";
 
   return (
     <span className="hover-preview" aria-hidden="true">
@@ -433,9 +443,172 @@ export default function HoverPreview({ project }) {
           </g>
         )}
 
-        {/* FALLBACK FOR FUTURE PROJECTS */}
+        
+{/* LINKEDIN & GOOGLE CAMPAIGNS */}
 
-        {!isChecklist && !isLemon && !isFilm && !isEditor && (
+{isCampaign && (
+  <g>
+    <g className="campaign-social-card">
+      <rect
+        x="44" y="25"
+        width="132" height="170"
+        fill="#f5f3ee"
+        stroke="#999"
+        strokeWidth="2"
+      />
+
+      <rect
+        x="55" y="36"
+        width="24" height="24"
+        fill="#b91c24"
+      />
+
+      <text
+        x="67" y="54"
+        textAnchor="middle"
+        fontSize="17"
+        fontWeight="bold"
+        fill="#fff"
+      >
+        in
+      </text>
+
+      <path
+        d="M88 42 H162 M88 51 H140"
+        stroke="#777"
+        strokeWidth="3"
+      />
+
+      <path
+        d="M55 72 H164 M55 80 H145"
+        stroke="#999"
+        strokeWidth="2"
+      />
+
+      <rect
+        x="55" y="91"
+        width="110" height="65"
+        fill="#171717"
+      />
+
+      <text
+        x="110" y="120"
+        textAnchor="middle"
+        fontSize="27"
+        fontWeight="bold"
+        fill="#fff"
+      >
+        78%
+      </text>
+
+      <text
+        x="110" y="141"
+        textAnchor="middle"
+        fontSize="9"
+        fill="#fff"
+      >
+        THE NEXT MOVE.
+      </text>
+
+      <rect
+        x="55" y="166"
+        width="110" height="17"
+        fill="#b91c24"
+      />
+
+      <text
+        x="110" y="178"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="bold"
+        fill="#fff"
+      >
+        DOWNLOAD
+      </text>
+    </g>
+
+    <g className="campaign-search-card">
+      <rect
+        x="165" y="44"
+        width="112" height="156"
+        rx="14"
+        fill="#171717"
+        stroke="#f5f3ee"
+        strokeWidth="2"
+      />
+
+      <rect
+        x="172" y="52"
+        width="98" height="140"
+        rx="9"
+        fill="#f5f3ee"
+      />
+
+      <text
+        x="221" y="75"
+        textAnchor="middle"
+        fontSize="15"
+        fontWeight="bold"
+        fill="#171717"
+      >
+        Google
+      </text>
+
+      <rect
+        x="180" y="83"
+        width="82" height="14"
+        rx="7"
+        fill="#fff"
+        stroke="#aaa"
+      />
+
+      <text
+        x="183" y="113"
+        fontSize="8"
+        fill="#171717"
+      >
+        Sponsored
+      </text>
+
+      <path
+        d="M183 124 H258 M183 132 H243"
+        stroke="#b91c24"
+        strokeWidth="3"
+      />
+
+      <path
+        d="M183 144 H257 M183 152 H249 M183 160 H235"
+        stroke="#777"
+        strokeWidth="2"
+      />
+
+      <path
+        d="M183 174 H253 M183 180 H239"
+        stroke="#bbb"
+        strokeWidth="2"
+      />
+    </g>
+
+    <g
+      className="campaign-burst"
+      stroke="#b91c24"
+      strokeWidth="3"
+      strokeLinecap="round"
+    >
+      <path d="M32 40 L18 26" />
+      <path d="M290 42 L305 27" />
+      <path d="M292 60 H310" />
+    </g>
+  </g>
+)}
+
+        
+
+        {!isChecklist &&
+        !isLemon &&
+        !isFilm &&
+        !isEditor &&
+        !isCampaign && (
           <g className="animated-document">
             <rect
               x="90" y="25"
