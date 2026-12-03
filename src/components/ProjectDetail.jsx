@@ -5,6 +5,7 @@ import NookAndNail from "./case-studies/NookAndNail";
 import AmbitionLearning from "./case-studies/AmbitionLearning";
 import CLStudios from "./case-studies/CLStudios";
 import TelecomEditorial from "./case-studies/TelecomEditorial";
+import LinkedInCampaigns from "./case-studies/LinkedInCampaigns";
 
 import "./case-studies/CaseStudies.css";
 import "./ProjectDetail.css";
@@ -14,6 +15,7 @@ const caseStudies = {
   "ambition-learning": AmbitionLearning,
   "cl-studios": CLStudios,
   "telecom-editorial": TelecomEditorial,
+  "linkedin-campaigns": LinkedInCampaigns,
 };
 
 export default function ProjectDetail({ project, onClose }) {
