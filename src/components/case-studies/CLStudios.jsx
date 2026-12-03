@@ -1,712 +1,626 @@
 
-import { useState, useEffect } from "react";
+import "./CLStudios.css";
+import { useState } from "react";
+import {
+  ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
+  Clapperboard,
+  FileText,
+  Globe,
+  Camera,
+} from "lucide-react";
 
-const creativeStages = [
-  {
-    number: "01",
-    label: "THE BRIEF",
-    title: "Understand before creating.",
-    description:
-      "Understand the brand, its audience, the objective and what the communication needs to achieve.",
-    note: "Ask better questions.",
-  },
-  {
-    number: "02",
-    label: "THE IDEA",
-    title: "Find the story worth telling.",
-    description:
-      "Explore different creative directions and identify a central idea that connects the brand with its audience.",
-    note: "What if we did it differently?",
-  },
-  {
-    number: "03",
-    label: "THE SCRIPT",
-    title: "Give the idea a voice.",
-    description:
-      "Translate the concept into words, structure, narrative flow and a clear creative direction.",
-    note: "Every word earns its place.",
-  },
-  {
-    number: "04",
-    label: "THE EXECUTION",
-    title: "Make the words come alive.",
-    description:
-      "Adapt the creative concept to its intended format, whether that is a film, a campaign, a website or a piece of branded content.",
-    note: "From paper to picture.",
-  },
-];
+import { scripts } from "../../data/scripts";
 
-export default function CLStudios({ project }) {
-  const [take, setTake] = useState(1);
-  const [recording, setRecording] = useState(false);
-  const [clapping, setClapping] = useState(false);
-  const [activeStage, setActiveStage] = useState(0);
+// Add the official CL Studios website URL here.
+const STUDIO_WEBSITE = "";
 
-  useEffect(() => {
-    if (!clapping) return;
+const STUDIO_INSTAGRAM =
+  "https://www.instagram.com/clstudios_6900/";
 
-    const timer = setTimeout(() => {
-      setClapping(false);
-    }, 700);
+export default function CLStudios() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [showPDF, setShowPDF] = useState(false);
 
-    return () => clearTimeout(timer);
-  }, [clapping]);
+  const activeScript = scripts[activeIndex];
 
-  const rollCamera = () => {
-    if (clapping) return;
-
-    if (recording) {
-      setRecording(false);
-      setTake((previous) => previous + 1);
-    } else {
-      setClapping(true);
-      setRecording(true);
-    }
+  const selectScript = (index) => {
+    setActiveIndex(index);
+    setShowPDF(false);
   };
 
-  const resetCamera = () => {
-    setTake(1);
-    setRecording(false);
-    setClapping(false);
+  const nextScript = () => {
+    selectScript((activeIndex + 1) % scripts.length);
   };
 
-  const currentStage = creativeStages[activeStage];
+  const previousScript = () => {
+    selectScript(
+      (activeIndex - 1 + scripts.length) % scripts.length
+    );
+  };
 
   return (
-    <div className="case-study cl-case">
+    <div className="cls-case">
 
-      {/* CINEMATIC HERO */}
+      {/* HERO */}
 
-      <section className="cl-case-hero">
+      <section className="cls-hero">
 
-        <div className="cl-hero-copy">
-
-          <div className="cs-eyebrow">
-            <span className="cs-red-dot" />
-            CREATIVE CONCEPT / SCRIPTWRITING / 003
-          </div>
-
-          <h1 className="cl-case-title">
-            IDEAS
-            <br />
-            BEFORE THE
-            <br />
-            <span>CAMERA</span>
-            <br />
-            ROLLS.
-          </h1>
-
-          <p className="cl-hero-description">
-            Before the lights, the lens and the action,
-            there is always an idea.
-          </p>
-
-          <p className="cs-handwritten">
-            Every frame starts with a thought.
-          </p>
-
+        <div className="cls-hero-top">
+          <span>SELECTED WORK / 03</span>
+          <span>CONTENT WITH LENS</span>
         </div>
 
-        {/* INTERACTIVE PRODUCTION MONITOR */}
+        <div className="cls-hero-grid">
 
-        <div className="cl-production-desk">
+          <div className="cls-hero-content">
 
-          <div className="cl-monitor-header">
+            <div className="cls-recording">
+              <span className="cls-recording-dot" />
+              THE CREATIVE ARCHIVE
+            </div>
 
-            <span>CL STUDIOS / CREATIVE DESK</span>
+            <h1>
+              IDEAS BEFORE
+              <br />
+              THE CAMERA
+              <br />
+              <span>ROLLS.</span>
+            </h1>
 
-            <span
-              className={`cl-recording-status ${
-                recording ? "is-recording" : ""
-              }`}
-            >
-              <span className="cl-recording-dot" />
-              {recording ? "REC" : "STANDBY"}
+            <p>
+              Before a frame is shot, before an actor
+              delivers a line, and before a story reaches
+              its audience, it begins with an idea.
+            </p>
+
+            <p>
+              A collection of creative concepts,
+              original screenplays and advertising
+              narratives developed at CL Studios.
+            </p>
+
+            <div className="cls-hero-actions">
+
+              {STUDIO_WEBSITE && (
+                <a
+                  href={STUDIO_WEBSITE}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="cls-primary-link"
+                >
+                  VISIT CL STUDIOS
+                  <ArrowUpRight size={18} />
+                </a>
+              )}
+
+              <a
+                href={STUDIO_INSTAGRAM}
+                target="_blank"
+                rel="noreferrer"
+                className="cls-secondary-link"
+              >
+                <Camera size={17} />
+                EXPLORE THE STUDIO
+                <ArrowUpRight size={17} />
+              </a>
+
+            </div>
+
+          </div>
+
+          <div className="cls-hero-visual">
+
+            <div className="cls-production-card">
+
+              <div className="cls-clapper-stripes" />
+
+              <div className="cls-production-body">
+
+                <div className="cls-production-logo">
+                  <img
+                    src="/images/brands/cl-studios.png"
+                    alt="CL Studios"
+                  />
+                </div>
+
+                <div className="cls-production-field">
+                  <span>PRODUCTION</span>
+                  <strong>CL STUDIOS</strong>
+                </div>
+
+                <div className="cls-production-field">
+                  <span>CREATIVE / WRITER</span>
+                  <strong>SAMARTH JOSHI</strong>
+                </div>
+
+                <div className="cls-production-row">
+
+                  <div>
+                    <span>SCENE</span>
+                    <strong>03</strong>
+                  </div>
+
+                  <div>
+                    <span>TAKE</span>
+                    <strong>01</strong>
+                  </div>
+
+                  <div>
+                    <span>ROLL</span>
+                    <strong>04</strong>
+                  </div>
+
+                </div>
+
+                <div className="cls-production-footer">
+                  <Clapperboard size={19} />
+                  FROM WORDS TO FRAMES
+                </div>
+
+              </div>
+            </div>
+
+            <span className="cls-handwritten">
+              Every frame begins with a thought.
             </span>
 
           </div>
 
-          <div className="cl-monitor-screen">
+        </div>
 
-            <span className="cl-viewfinder-corner top-left" />
-            <span className="cl-viewfinder-corner top-right" />
-            <span className="cl-viewfinder-corner bottom-left" />
-            <span className="cl-viewfinder-corner bottom-right" />
+        <div className="cls-hero-bottom">
+          <span>CREATIVE CONCEPTS</span>
+          <span>SCREENWRITING</span>
+          <span>BRAND STORYTELLING</span>
+          <span>ADVERTISING</span>
+        </div>
 
-            <div className="cl-monitor-topline">
-              <span>CAM 01</span>
-              <span>24 FPS</span>
-            </div>
+      </section>
 
-            <svg
-              viewBox="0 0 440 320"
-              className={`cl-case-clapperboard ${
-                clapping ? "is-clapping" : ""
+      {/* INTRODUCTION */}
+
+      <section className="cls-section cls-intro">
+
+        <div>
+          <span className="cls-eyebrow">
+            BEHIND THE WORDS
+          </span>
+
+          <h2>
+            THE STORY
+            <br />
+            COMES FIRST.
+          </h2>
+        </div>
+
+        <div className="cls-intro-copy">
+
+          <p>
+            At CL Studios, my work brings together
+            creative conceptualisation, scriptwriting
+            and brand communication.
+          </p>
+
+          <p>
+            From emotional brand films to humorous
+            product advertisements, each script
+            explores a different way of connecting
+            with an audience.
+          </p>
+
+          <p>
+            The following archive presents four
+            original screenplays, including their
+            creative concepts, dialogue excerpts
+            and complete script documents.
+          </p>
+
+        </div>
+
+      </section>
+
+      {/* SCRIPT ARCHIVE */}
+
+      <section className="cls-section cls-archive">
+
+        <div className="cls-section-heading">
+
+          <span className="cls-eyebrow">
+            01 / THE SCRIPT ARCHIVE
+          </span>
+
+          <h2>FOUR STORIES. FOUR DIFFERENT WORLDS.</h2>
+
+          <p>
+            Select a project to explore its creative
+            direction and original screenplay.
+          </p>
+
+        </div>
+
+        <div className="cls-script-grid">
+
+          {scripts.map((script, index) => (
+
+            <button
+              type="button"
+              key={script.id}
+              className={`cls-script-card cls-theme-${script.theme} ${
+                activeIndex === index ? "active" : ""
               }`}
-              role="img"
-              aria-label={`Film clapperboard, take ${take}`}
+              onClick={() => selectScript(index)}
+              aria-pressed={activeIndex === index}
             >
 
-              {/* Shadow */}
+              <div className="cls-script-card-top">
+                <span>FILE / {script.number}</span>
+                <FileText size={20} />
+              </div>
 
-              <ellipse
-                cx="220"
-                cy="290"
-                rx="160"
-                ry="13"
-                fill="#000"
-                opacity="0.3"
-              />
+              <div className="cls-script-card-body">
+                <span>{script.brand}</span>
+                <h3>{script.title}</h3>
+                <p>{script.format}</p>
+              </div>
 
-              {/* Main clapperboard */}
+              <div className="cls-script-card-bottom">
+                <span>{script.pages} PAGES</span>
+                <span>
+                  {activeIndex === index
+                    ? "SELECTED"
+                    : "EXPLORE"}
+                  <ArrowUpRight size={16} />
+                </span>
+              </div>
 
-              <g className="cl-board-body">
+            </button>
 
-                <rect
-                  x="61"
-                  y="112"
-                  width="320"
-                  height="168"
-                  rx="3"
-                  fill="#101010"
-                  stroke="#e7e5df"
-                  strokeWidth="2"
-                />
+          ))}
 
-                <text
-                  x="221"
-                  y="139"
-                  textAnchor="middle"
-                  fill="#e7e5df"
-                  fontSize="21"
-                  fontWeight="bold"
-                  fontFamily="Arial, sans-serif"
-                >
-                  CL STUDIOS.
-                </text>
+        </div>
 
-                <path
-                  d="M74 151 H368
-                     M74 203 H368
-                     M74 236 H368
-                     M172 151 V203
-                     M270 151 V203"
-                  stroke="#777"
-                  strokeWidth="1.5"
-                  fill="none"
-                />
+        {/* ACTIVE PROJECT */}
 
-                {/* Scene */}
+        <div className="cls-active-project">
 
-                <text
-                  x="123"
-                  y="166"
-                  fill="#aaa"
-                  fontSize="10"
-                  textAnchor="middle"
-                  fontFamily="monospace"
-                >
-                  SCENE
-                </text>
+          <div className="cls-active-toolbar">
 
-                <text
-                  x="123"
-                  y="192"
-                  fill="#fff"
-                  fontSize="24"
-                  textAnchor="middle"
-                  fontWeight="bold"
-                >
-                  01
-                </text>
+            <span>
+              NOW READING / {activeScript.number}
+            </span>
 
-                {/* Take */}
+            <div className="cls-script-navigation">
 
-                <text
-                  x="221"
-                  y="166"
-                  fill="#aaa"
-                  fontSize="10"
-                  textAnchor="middle"
-                  fontFamily="monospace"
-                >
-                  TAKE
-                </text>
+              <button
+                type="button"
+                onClick={previousScript}
+                aria-label="Previous screenplay"
+              >
+                <ArrowLeft size={18} />
+              </button>
 
-                <text
-                  x="221"
-                  y="192"
-                  fill="#e33a40"
-                  fontSize="24"
-                  textAnchor="middle"
-                  fontWeight="bold"
-                >
-                  {String(take).padStart(2, "0")}
-                </text>
+              <span>
+                {activeIndex + 1} / {scripts.length}
+              </span>
 
-                {/* Roll */}
+              <button
+                type="button"
+                onClick={nextScript}
+                aria-label="Next screenplay"
+              >
+                <ArrowRight size={18} />
+              </button>
 
-                <text
-                  x="319"
-                  y="166"
-                  fill="#aaa"
-                  fontSize="10"
-                  textAnchor="middle"
-                  fontFamily="monospace"
-                >
-                  ROLL
-                </text>
+            </div>
 
-                <text
-                  x="319"
-                  y="192"
-                  fill="#fff"
-                  fontSize="24"
-                  textAnchor="middle"
-                  fontWeight="bold"
-                >
-                  SJ
-                </text>
+          </div>
 
-                <text
-                  x="85"
-                  y="223"
-                  fill="#aaa"
-                  fontSize="10"
-                  fontFamily="monospace"
-                >
-                  CREATIVE
-                </text>
+          <div className="cls-active-content">
 
-                <text
-                  x="160"
-                  y="223"
-                  fill="#fff"
-                  fontSize="15"
-                  fontWeight="bold"
-                >
-                  SAMARTH JOSHI
-                </text>
+            <div className="cls-project-information">
 
-                <text
-                  x="221"
-                  y="264"
-                  textAnchor="middle"
-                  fill={recording ? "#e33a40" : "#e7e5df"}
-                  fontSize="23"
-                  fontWeight="900"
-                >
-                  {recording ? "ACTION!" : "READY WHEN YOU ARE."}
-                </text>
+              <span className="cls-eyebrow">
+                {activeScript.brand} / {activeScript.format}
+              </span>
 
-              </g>
+              <h2>{activeScript.title}</h2>
 
-              {/* Moving clapper arm */}
+              <blockquote>
+                “{activeScript.tagline}”
+              </blockquote>
 
-              <g className="cl-case-hinge">
+              <div className="cls-project-meta">
 
-                <rect
-                  x="61"
-                  y="77"
-                  width="320"
-                  height="35"
-                  fill="#101010"
-                  stroke="#e7e5df"
-                  strokeWidth="2"
-                />
+                <div>
+                  <span>GENRE</span>
+                  <strong>{activeScript.genre}</strong>
+                </div>
 
-                {Array.from({ length: 7 }).map((_, index) => (
-                  <path
-                    key={index}
-                    d={`
-                      M${68 + index * 44} 112
-                      l20 -35
-                      h20
-                      l-20 35
-                      Z
-                    `}
-                    fill="#e7e5df"
-                  />
+                <div>
+                  <span>TONE</span>
+                  <strong>{activeScript.tone}</strong>
+                </div>
+
+                {activeScript.duration && (
+                  <div>
+                    <span>DURATION</span>
+                    <strong>{activeScript.duration}</strong>
+                  </div>
+                )}
+
+                <div>
+                  <span>SCRIPT LENGTH</span>
+                  <strong>{activeScript.pages} pages</strong>
+                </div>
+
+              </div>
+
+              <div className="cls-project-description">
+
+                <h4>THE CONCEPT</h4>
+                <p>{activeScript.concept}</p>
+
+                <h4>THE CREATIVE APPROACH</h4>
+                <p>{activeScript.approach}</p>
+
+              </div>
+
+              <div className="cls-skill-tags">
+
+                {activeScript.skills.map((skill) => (
+                  <span key={skill}>{skill}</span>
                 ))}
 
-              </g>
+              </div>
 
-              {/* Impact lines */}
+            </div>
 
-              <g
-                className="cl-case-impact"
-                stroke="#e33a40"
-                strokeWidth="4"
-                strokeLinecap="round"
-                fill="none"
-              >
-                <path d="M389 65 L411 45" />
-                <path d="M397 85 H425" />
-                <path d="M375 43 L380 19" />
-              </g>
+            {/* SCREENPLAY EXCERPT */}
 
-            </svg>
+            <div className="cls-screenplay">
 
-            <div className="cl-monitor-bottomline">
+              <div className="cls-screenplay-header">
+                <span>ORIGINAL SCRIPT / EXCERPT</span>
+                <FileText size={18} />
+              </div>
 
-              <span>
-                TAKE {String(take).padStart(2, "0")}
-              </span>
+              <div className="cls-screenplay-paper">
 
-              <span>
-                {recording ? "CAMERA ROLLING" : "AWAITING ACTION"}
-              </span>
+                <div className="cls-screenplay-title">
+
+                  <h3>{activeScript.title}</h3>
+
+                  <p>Written by Samarth Joshi</p>
+
+                  <span>CL STUDIOS</span>
+
+                </div>
+
+                <div className="cls-screenplay-dialogue">
+
+                  {activeScript.excerpt.map((line, index) => (
+
+                    line.action ? (
+
+                      <p
+                        className="cls-script-action"
+                        key={index}
+                      >
+                        {line.action}
+                      </p>
+
+                    ) : (
+
+                      <div
+                        className="cls-dialogue-block"
+                        key={index}
+                      >
+
+                        <strong>{line.character}</strong>
+
+                        <p>{line.dialogue}</p>
+
+                      </div>
+
+                    )
+
+                  ))}
+
+                </div>
+
+                <div className="cls-screenplay-footer">
+                  <span>SCREENPLAY EXCERPT</span>
+                  <span>{activeScript.number}</span>
+                </div>
+
+              </div>
 
             </div>
 
           </div>
 
-          {/* PRODUCTION CONTROLS */}
+          {/* PDF ACTIONS */}
 
-          <div className="cl-monitor-controls">
-
+          <div className="cls-pdf-actions">
             <button
               type="button"
-              onClick={rollCamera}
-              disabled={clapping}
-              className={`cl-roll-button ${
-                recording ? "recording" : ""
-              }`}
+              className="cls-primary-link"
+              onClick={() => setShowPDF(!showPDF)}
+              aria-expanded={showPDF}
             >
-              <span className="cl-control-icon" />
-
-              {recording ? "CUT!" : "ROLL CAMERA"}
+              <FileText size={18} />
+              {showPDF
+                ? "CLOSE SCREENPLAY"
+                : "READ COMPLETE SCREENPLAY"}
             </button>
-
-            <button
-              type="button"
-              onClick={resetCamera}
-              className="cl-reset-button"
-            >
-              RESET
-            </button>
-
           </div>
 
-          <p
-            className="cs-handwritten cl-monitor-note"
-            aria-live="polite"
-          >
-            {recording
-              ? "And... action!"
-              : take > 1
-              ? "One more take. Make it better."
-              : "Go on. You're the director."}
-          </p>
+          {showPDF && (
 
-        </div>
+            <div className="cls-pdf-viewer">
 
-      </section>
-
-      {/* PROJECT CONTEXT */}
-
-      <section className="cs-context-grid">
-
-        <article className="cs-context-block">
-
-          <span className="cs-section-number">
-            01 / THE ROLE
-          </span>
-
-          <h2>More than the final frame.</h2>
-
-          <p>{project.description}</p>
-
-        </article>
-
-        <article className="cs-context-block">
-
-          <span className="cs-section-number">
-            02 / THE APPROACH
-          </span>
-
-          <h2>Think first. Create second.</h2>
-
-          <p>{project.approach}</p>
-
-        </article>
-
-      </section>
-
-      {/* INTERACTIVE CREATIVE PROCESS */}
-
-      <section className="cl-process-section">
-
-        <div className="cs-section-heading">
-
-          <span className="cs-section-number">
-            03 / THE CREATIVE PROCESS
-          </span>
-
-          <h2>
-            FROM NOTHING
-            <br />
-            TO <span>SOMETHING.</span>
-          </h2>
-
-          <p className="cs-handwritten">
-            The part nobody sees on screen.
-          </p>
-
-        </div>
-
-        <div className="cl-process-board">
-
-          <div className="cl-process-tabs">
-
-            {creativeStages.map((stage, index) => (
-              <button
-                key={stage.number}
-                type="button"
-                aria-pressed={activeStage === index}
-                onClick={() => setActiveStage(index)}
-                className={`cl-process-tab ${
-                  activeStage === index ? "active" : ""
-                }`}
-              >
-
-                <span className="cl-stage-number">
-                  SC. {stage.number}
+              <div className="cls-pdf-viewer-header">
+                <span>
+                  ORIGINAL SCREENPLAY / {activeScript.title}
                 </span>
 
-                <strong>{stage.label}</strong>
-
-                <span
-                  className="cl-stage-arrow"
-                  aria-hidden="true"
-                >
-                  ↗
-                </span>
-
-              </button>
-            ))}
-
-          </div>
-
-          <article
-            className="cl-process-content"
-            key={activeStage}
-            aria-live="polite"
-          >
-
-            <div className="cl-script-paper">
-
-              <div className="cl-script-header">
-                <span>CREATIVE PROCESS</span>
-                <span>SCENE {currentStage.number}</span>
+                <span>{activeScript.pages} PAGES</span>
               </div>
 
-              <div className="cl-script-slug">
-                INT. CREATIVE DESK - DAY
-              </div>
-
-              <h3>{currentStage.title}</h3>
-
-              <p>{currentStage.description}</p>
-
-              <div className="cl-script-divider" />
-
-              <div className="cl-script-direction">
-                {currentStage.note}
-              </div>
-
-              <span className="cl-script-page">
-                {currentStage.number} / 04
-              </span>
+              <iframe
+                key={activeScript.id}
+                src={activeScript.pdf}
+                title={`${activeScript.title} original screenplay`}
+                loading="lazy"
+              />
 
             </div>
 
-          </article>
+          )}
 
         </div>
-
-        <p className="cl-process-disclaimer">
-          An illustrative breakdown of the creative workflow.
-        </p>
 
       </section>
 
-      {/* CREATIVE CAPABILITIES */}
+      {/* SCOPE OF WORK */}
 
-      <section className="cl-capabilities-section">
+      <section className="cls-section cls-scope">
 
-        <div className="cs-section-heading">
+        <span className="cls-eyebrow">
+          02 / THE CREATIVE TOOLKIT
+        </span>
 
-          <span className="cs-section-number">
-            04 / BEHIND THE WORK
-          </span>
+        <h2>MORE THAN JUST WORDS.</h2>
 
-          <h2>
-            NOT JUST
-            <br />
-            <span>THE WORDS.</span>
-          </h2>
+        <div className="cls-scope-grid">
 
-        </div>
+          {[
+            {
+              title: "Creative Conceptualisation",
+              description:
+                "Developing the central idea that shapes a film or campaign.",
+            },
+            {
+              title: "Screenwriting",
+              description:
+                "Structuring scenes, characters and narratives for visual storytelling.",
+            },
+            {
+              title: "Dialogue Writing",
+              description:
+                "Creating conversations that feel natural, purposeful and human.",
+            },
+            {
+              title: "Brand Storytelling",
+              description:
+                "Connecting brand messages with meaningful stories.",
+            },
+            {
+              title: "Advertising Copy",
+              description:
+                "Crafting memorable lines, product messaging and campaign communication.",
+            },
+            {
+              title: "Creative Strategy",
+              description:
+                "Connecting the audience, the message and the creative format.",
+            },
+          ].map((item, index) => (
 
-        <div className="cl-capabilities-grid">
+            <div className="cls-scope-card" key={item.title}>
 
-          {project.deliverables?.map((item, index) => (
-            <article
-              className="cl-capability-card"
-              key={item}
-            >
-
-              <span className="cl-capability-index">
-                FRAME / {String(index + 1).padStart(2, "0")}
+              <span>
+                {String(index + 1).padStart(2, "0")}
               </span>
 
-              <div className="cl-capability-frame">
+              <h3>{item.title}</h3>
 
-                <span className="cl-frame-corner tl" />
-                <span className="cl-frame-corner tr" />
-                <span className="cl-frame-corner bl" />
-                <span className="cl-frame-corner br" />
+              <p>{item.description}</p>
 
-                <h3>{item}</h3>
+            </div>
 
-              </div>
-
-              <span className="cl-capability-footer">
-                CL STUDIOS / CREATIVE
-              </span>
-
-            </article>
           ))}
 
         </div>
 
       </section>
 
-      {/* ORIGINAL WRITING, WHEN AVAILABLE */}
+      {/* VISIT CL STUDIOS */}
 
-      {project.samples?.length > 0 && (
-        <section className="cs-copy-archive">
+      <section className="cls-visit">
 
-          <div className="cs-section-heading">
+        <div className="cls-visit-logo">
+          <img
+            src="/images/brands/cl-studios.png"
+            alt="CL Studios"
+          />
+        </div>
 
-            <span className="cs-section-number">
-              05 / FROM THE SCRIPT
-            </span>
+        <div className="cls-visit-content">
 
-            <h2>
-              BEFORE
-              <br />
-              <span>ACTION.</span>
-            </h2>
+          <span className="cls-eyebrow">
+            BEYOND THE SCRIPT
+          </span>
 
-          </div>
+          <h2>FROM WORDS TO FRAMES.</h2>
 
-          <div className="cs-copy-list">
+          <p>
+            Explore the wider creative work of CL Studios,
+            including visual storytelling, brand films
+            and creative productions.
+          </p>
 
-            {project.samples.map((sample, index) => (
-              <article
-                key={`${sample.format}-${index}`}
-                className="cs-copy-item"
+          <div className="cls-visit-links">
+
+            {STUDIO_WEBSITE && (
+              <a
+                href={STUDIO_WEBSITE}
+                target="_blank"
+                rel="noreferrer"
+                className="cls-primary-link"
               >
+                <Globe size={18} />
+                VISIT CL STUDIOS WEBSITE
+                <ArrowUpRight size={18} />
+              </a>
+            )}
 
-                <span className="cs-copy-index">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <span className="cs-copy-format">
-                  {sample.format}
-                </span>
-
-                <p>{sample.copy}</p>
-
-              </article>
-            ))}
+            <a
+              href={STUDIO_INSTAGRAM}
+              target="_blank"
+              rel="noreferrer"
+              className="cls-secondary-link"
+            >
+              <Camera size={18} />
+              CL STUDIOS ON INSTAGRAM
+              <ArrowUpRight size={18} />
+            </a>
 
           </div>
 
-        </section>
-      )}
-
-      {/* VISUAL WORK CTA */}
-
-      <section className="cl-final-frame">
-
-        <div className="cl-final-frame-top">
-          <span>FINAL FRAME</span>
-          <span>CL STUDIOS / SJ</span>
-        </div>
-
-        <h2>
-          FIRST THE WORDS.
-          <br />
-          THEN THE <span>WORLD.</span>
-        </h2>
-
-        <p className="cs-handwritten">
-          Some ideas are better seen than explained.
-        </p>
-
-        <div className="cl-final-links">
-
-          {project.externalLink && (
-            <a
-              href={project.externalLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cl-external-button"
-            >
-              EXPLORE CL STUDIOS
-              <span aria-hidden="true">↗</span>
-            </a>
-          )}
-
-          <a
-            href="https://sj-creative.emergent.host/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cl-visual-button"
-          >
-            MY VISUAL PORTFOLIO
-            <span aria-hidden="true">↗</span>
-          </a>
-
-        </div>
-
-        <div className="cl-final-frame-bottom">
-          <span>END OF SCENE.</span>
-          <span>NOT END OF STORY.</span>
         </div>
 
       </section>
 
-      {/* DOCUMENT LINK */}
+      {/* END FRAME */}
 
-      {project.document && (
-        <section className="cs-document-section">
+      <section className="cls-end-frame">
 
-          <div>
+        <Clapperboard size={34} />
 
-            <span className="cs-section-number">
-              THE WRITING PORTFOLIO
-            </span>
+        <h2>AND... CUT.</h2>
 
-            <h3>It all starts on paper.</h3>
+        <span className="cls-handwritten">
+          Until the next story.
+        </span>
 
-          </div>
+        <span className="cls-end-credit">
+          WRITTEN BY SAMARTH JOSHI / CL STUDIOS
+        </span>
 
-          <a
-            href={project.document}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cs-document-button"
-          >
-            VIEW PORTFOLIO
-            <span aria-hidden="true">↗</span>
-          </a>
-
-        </section>
-      )}
+      </section>
 
     </div>
   );
