@@ -160,7 +160,7 @@ export const nookAndNail = {
           copy: "Explore paint, supplies and finishing touches for your next home refresh.",
         },
         {
-          title: "ORGANIZE it",
+          title: "Organize it",
           copy: "Find storage and organization essentials to make every corner work harder.",
         },
       ],
@@ -320,7 +320,7 @@ export const nookAndNail = {
         },
         {
           number: "05",
-          copy: "ORGANIZE the garage. Yes, that garage.",
+          copy: "Organize the garage. Yes, that garage.",
         },
         {
           number: "06",
@@ -586,7 +586,7 @@ export const nookAndNail = {
       headline: "WHAT'S ON YOUR TO-DO LIST?",
 
       copy: [
-        "Fix it. Paint it. Build it. ORGANIZE it.",
+        "Fix it. Paint it. Build it. Organize it.",
 
         "Find your project essentials inside.",
       ],
