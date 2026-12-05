@@ -986,7 +986,7 @@ export default function NookAndNail() {
           <Asset
             src={nook.assets.brandIdentity}
             alt="Nook & Nail brand identity board"
-            caption="Supporting visual identity, colour palette and typography."
+            caption="Supporting visual identity, color palette and typography."
           />
         </details>
       </section>

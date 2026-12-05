@@ -38,7 +38,7 @@ export const nookAndNail = {
     offerings: [
       "Tools and hardware",
       "Paint and painting supplies",
-      "Storage and organisation",
+      "Storage and organization",
       "Lighting and electrical",
       "Garden and outdoor products",
       "Kitchen and bath essentials",
@@ -65,7 +65,7 @@ export const nookAndNail = {
     cta: "GET YOUR PROJECT STARTED.",
 
     thought: [
-      "Every home has a to-do list. A loose cabinet handle, a wall waiting for a fresh coat of paint, a shelf that still needs putting up or a garage that needs organising.",
+      "Every home has a to-do list. A loose cabinet handle, a wall waiting for a fresh coat of paint, a shelf that still needs putting up or a garage that needs organizing.",
 
       "People keep putting these projects off, telling themselves they'll get around to them someday.",
 
@@ -139,7 +139,7 @@ export const nookAndNail = {
       headline: "EVERY HOME HAS A LIST.",
 
       paragraphs: [
-        "The dripping tap. The cluttered garage. The wall that's been the same colour for years.",
+        "The dripping tap. The cluttered garage. The wall that's been the same color for years.",
 
         "Whatever's on your list, there's a good chance you can find what you need to get started right here.",
 
@@ -148,7 +148,7 @@ export const nookAndNail = {
     },
 
     categories: {
-      headline: "FIX IT. REFRESH IT. ORGANISE IT.",
+      headline: "FIX IT. REFRESH IT. ORGANIZE IT.",
 
       items: [
         {
@@ -160,8 +160,8 @@ export const nookAndNail = {
           copy: "Explore paint, supplies and finishing touches for your next home refresh.",
         },
         {
-          title: "Organise it",
-          copy: "Find storage and organisation essentials to make every corner work harder.",
+          title: "ORGANIZE it",
+          copy: "Find storage and organization essentials to make every corner work harder.",
         },
       ],
     },
@@ -225,7 +225,7 @@ export const nookAndNail = {
       paragraphs: [
         "You've walked past that loose handle approximately 47 times.",
 
-        "No judgement. We've all been there.",
+        "No judgment. We've all been there.",
 
         "Maybe this is the Saturday you finally fix it. Find the tools and hardware you need at Nook & Nail.",
       ],
@@ -284,7 +284,7 @@ export const nookAndNail = {
       paragraphs: [
         "We've all got that one thing we've been meaning to fix.",
 
-        "The shelf. The wall. The cupboard that refuses to stay organised.",
+        "The shelf. The wall. The cupboard that refuses to stay ORGANIZEd.",
 
         "And somehow, it keeps making its way onto next weekend's list.",
 
@@ -320,7 +320,7 @@ export const nookAndNail = {
         },
         {
           number: "05",
-          copy: "Organise the garage. Yes, that garage.",
+          copy: "ORGANIZE the garage. Yes, that garage.",
         },
         {
           number: "06",
@@ -337,7 +337,7 @@ export const nookAndNail = {
       paragraphs: [
         "It doesn't have to be a full renovation to feel like a big win.",
 
-        "Sometimes, it's just a better-organised cupboard. A freshly painted wall. Or finally fixing the thing you've been ignoring.",
+        "Sometimes, it's just a better-ORGANIZEd cupboard. A freshly painted wall. Or finally fixing the thing you've been ignoring.",
 
         "Small project. Satisfying result.",
 
@@ -450,7 +450,7 @@ export const nookAndNail = {
       paragraphs: [
         "It's always something, isn't it?",
 
-        "A door that needs fixing. A wall that needs painting. A corner that could use a little organisation.",
+        "A door that needs fixing. A wall that needs painting. A corner that could use a little organization.",
 
         "The projects might be small, but getting them done can make your home feel a whole lot better.",
 
@@ -520,7 +520,7 @@ export const nookAndNail = {
       preview: "A few little changes can make a big difference.",
 
       paragraphs: [
-        "A new colour on the walls. Better lighting in the living room. A little more organisation in the spaces you use every day.",
+        "A new color on the walls. Better lighting in the living room. A little more organization in the spaces you use every day.",
 
         "You don't always need a big renovation to make your home feel different.",
 
@@ -557,7 +557,7 @@ export const nookAndNail = {
       name: "Everyday Interior Wall Paint",
 
       paragraphs: [
-        "Sometimes, all a room needs is a change of colour.",
+        "Sometimes, all a room needs is a change of color.",
 
         "Whether you're refreshing a familiar space or trying something new, Everyday Interior Wall Paint helps you bring your next decorating idea to life.",
       ],
@@ -565,7 +565,7 @@ export const nookAndNail = {
     {
       id: "product-03",
       number: "03",
-      category: "Storage & Organisation",
+      category: "Storage & organization",
 
       name: "Simple Living Floating Shelf",
 
@@ -586,7 +586,7 @@ export const nookAndNail = {
       headline: "WHAT'S ON YOUR TO-DO LIST?",
 
       copy: [
-        "Fix it. Paint it. Build it. Organise it.",
+        "Fix it. Paint it. Build it. ORGANIZE it.",
 
         "Find your project essentials inside.",
       ],
@@ -602,7 +602,7 @@ export const nookAndNail = {
         copy: "That wall could use a change.",
       },
       {
-        category: "Storage & Organisation",
+        category: "Storage & organization",
         copy: "A little less clutter. A little more room.",
       },
       {
